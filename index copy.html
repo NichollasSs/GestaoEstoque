@@ -1,0 +1,1646 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GlobalChain Pro — Supply Chain Management</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<style>
+  :root {
+    --bg-primary: #0a1628;
+    --bg-secondary: #0f1e35;
+    --bg-card: #152947;
+    --bg-sidebar: #081424;
+    --text-primary: #e8eef7;
+    --text-secondary: #8b9bb4;
+    --accent-blue: #3b82f6;
+    --accent-cyan: #06b6d4;
+    --accent-green: #10b981;
+    --accent-yellow: #f59e0b;
+    --accent-orange: #f97316;
+    --accent-red: #ef4444;
+    --accent-purple: #8b5cf6;
+    --border: #1e3a5f;
+    --shadow: 0 4px 12px rgba(0,0,0,0.4);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Segoe UI', -apple-system, sans-serif;
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    min-height: 100vh;
+    display: flex;
+  }
+
+  /* SIDEBAR */
+  .sidebar {
+    width: 260px;
+    background: var(--bg-sidebar);
+    border-right: 1px solid var(--border);
+    padding: 20px 0;
+    position: fixed;
+    height: 100vh;
+    overflow-y: auto;
+  }
+
+  .sidebar-header {
+    padding: 0 20px 20px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 20px;
+  }
+
+  .sidebar-header h1 {
+    font-size: 18px;
+    color: var(--accent-cyan);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .sidebar-header p {
+    font-size: 11px;
+    color: var(--text-secondary);
+    margin-top: 4px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  .nav-menu { list-style: none; }
+
+  .nav-item {
+    padding: 12px 20px;
+    cursor: pointer;
+    color: var(--text-secondary);
+    transition: all 0.2s;
+    border-left: 3px solid transparent;
+    font-size: 13px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .nav-item:hover {
+    background: rgba(6, 182, 212, 0.08);
+    color: var(--text-primary);
+  }
+
+  .nav-item.active {
+    background: rgba(6, 182, 212, 0.12);
+    color: var(--accent-cyan);
+    border-left-color: var(--accent-cyan);
+  }
+
+  .nav-section {
+    padding: 16px 20px 6px;
+    font-size: 10px;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    opacity: 0.6;
+  }
+
+  /* MAIN */
+  .main {
+    margin-left: 260px;
+    flex: 1;
+    padding: 24px;
+    width: calc(100% - 260px);
+  }
+
+  .page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .page-header h2 { font-size: 22px; font-weight: 600; }
+  .page-header .subtitle { color: var(--text-secondary); font-size: 12px; margin-top: 4px; }
+  .page-header .date { color: var(--text-secondary); font-size: 12px; text-align: right; }
+
+  .section { display: none; }
+  .section.active { display: block; animation: fadeIn 0.3s; }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* KPI CARDS */
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 14px;
+    margin-bottom: 22px;
+  }
+
+  .kpi-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 18px;
+    box-shadow: var(--shadow);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .kpi-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 4px; height: 100%;
+    background: var(--accent-cyan);
+  }
+
+  .kpi-card.green::before { background: var(--accent-green); }
+  .kpi-card.yellow::before { background: var(--accent-yellow); }
+  .kpi-card.red::before { background: var(--accent-red); }
+  .kpi-card.orange::before { background: var(--accent-orange); }
+  .kpi-card.purple::before { background: var(--accent-purple); }
+  .kpi-card.blue::before { background: var(--accent-blue); }
+
+  .kpi-label {
+    font-size: 10px;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .kpi-value {
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+
+  .kpi-sub {
+    font-size: 11px;
+    color: var(--text-secondary);
+  }
+
+  .kpi-trend {
+    display: inline-block;
+    font-size: 10px;
+    padding: 2px 6px;
+    border-radius: 4px;
+    margin-left: 6px;
+    font-weight: 600;
+  }
+
+  .trend-up { background: rgba(16,185,129,0.2); color: var(--accent-green); }
+  .trend-down { background: rgba(239,68,68,0.2); color: var(--accent-red); }
+
+  /* CHARTS */
+  .charts-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+    gap: 14px;
+    margin-bottom: 22px;
+  }
+
+  .chart-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 18px;
+    box-shadow: var(--shadow);
+  }
+
+  .chart-card h3 {
+    font-size: 12px;
+    margin-bottom: 14px;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .chart-card h3 .tag {
+    font-size: 9px;
+    padding: 2px 6px;
+    background: rgba(6,182,212,0.15);
+    color: var(--accent-cyan);
+    border-radius: 3px;
+    letter-spacing: 0.5px;
+  }
+
+  .chart-container { position: relative; height: 260px; }
+
+  /* FORM */
+  .form-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 22px;
+    box-shadow: var(--shadow);
+    margin-bottom: 16px;
+  }
+
+  .form-card h3 {
+    font-size: 13px;
+    margin-bottom: 16px;
+    color: var(--accent-cyan);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  .form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 14px;
+  }
+
+  .form-group { display: flex; flex-direction: column; }
+
+  .form-group label {
+    font-size: 10px;
+    color: var(--text-secondary);
+    margin-bottom: 6px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border);
+    color: var(--text-primary);
+    padding: 9px 11px;
+    border-radius: 5px;
+    font-size: 13px;
+    transition: border-color 0.2s;
+    font-family: inherit;
+  }
+
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus {
+    outline: none;
+    border-color: var(--accent-cyan);
+  }
+
+  .form-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 18px;
+    padding-top: 18px;
+    border-top: 1px solid var(--border);
+  }
+
+  .btn {
+    padding: 9px 18px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 600;
+    transition: all 0.2s;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .btn-primary { background: var(--accent-cyan); color: #001018; }
+  .btn-primary:hover { background: #0891b2; }
+  .btn-secondary { background: transparent; color: var(--text-secondary); border: 1px solid var(--border); }
+  .btn-secondary:hover { background: var(--bg-secondary); color: var(--text-primary); }
+  .btn-danger { background: var(--accent-red); color: white; padding: 5px 10px; font-size: 10px; }
+
+  /* TABLE */
+  .table-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 18px;
+    box-shadow: var(--shadow);
+  }
+
+  .table-filters {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 14px;
+    flex-wrap: wrap;
+  }
+
+  .table-filters select,
+  .table-filters input {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border);
+    color: var(--text-primary);
+    padding: 7px 10px;
+    border-radius: 5px;
+    font-size: 12px;
+    min-width: 150px;
+  }
+
+  .table-wrapper {
+    overflow-x: auto;
+    max-height: 520px;
+    overflow-y: auto;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+  }
+
+  thead {
+    position: sticky;
+    top: 0;
+    background: var(--bg-secondary);
+    z-index: 1;
+  }
+
+  th {
+    text-align: left;
+    padding: 10px 12px;
+    color: var(--text-secondary);
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 10px;
+    letter-spacing: 1px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  td {
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  tbody tr:hover { background: rgba(6, 182, 212, 0.05); }
+
+  /* BADGES */
+  .badge {
+    padding: 3px 8px;
+    border-radius: 10px;
+    font-size: 9px;
+    font-weight: 700;
+    display: inline-block;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .badge-transito { background: rgba(59,130,246,0.2); color: #93c5fd; border: 1px solid var(--accent-blue); }
+  .badge-aduana { background: rgba(245,158,11,0.2); color: #fcd34d; border: 1px solid var(--accent-yellow); }
+  .badge-entregue { background: rgba(16,185,129,0.2); color: #6ee7b7; border: 1px solid var(--accent-green); }
+  .badge-atrasado {
+    background: rgba(239,68,68,0.2); color: #fca5a5; border: 1px solid var(--accent-red);
+    animation: pulse 2s infinite;
+  }
+  .badge-bloqueado { background: rgba(139,92,246,0.2); color: #c4b5fd; border: 1px solid var(--accent-purple); }
+  .badge-embarcado { background: rgba(6,182,212,0.2); color: #67e8f9; border: 1px solid var(--accent-cyan); }
+
+  .badge-maritimo { background: rgba(59,130,246,0.15); color: #93c5fd; }
+  .badge-aereo { background: rgba(139,92,246,0.15); color: #c4b5fd; }
+  .badge-rodoviario { background: rgba(245,158,11,0.15); color: #fcd34d; }
+  .badge-ferroviario { background: rgba(16,185,129,0.15); color: #6ee7b7; }
+
+  @keyframes pulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.4); }
+    50% { box-shadow: 0 0 0 5px rgba(239, 68, 68, 0); }
+  }
+
+  /* ALERT OVERLAY */
+  .alert-overlay {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0,0,0,0.75);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+  }
+
+  .alert-overlay.active { display: flex; }
+
+  .alert-box {
+    background: var(--bg-card);
+    border: 2px solid var(--accent-red);
+    border-radius: 10px;
+    padding: 28px;
+    max-width: 520px;
+    text-align: center;
+    box-shadow: 0 20px 60px rgba(239, 68, 68, 0.3);
+  }
+
+  .alert-icon {
+    width: 60px;
+    height: 60px;
+    background: rgba(239, 68, 68, 0.2);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0 auto 14px;
+    font-size: 30px;
+  }
+
+  .alert-box h3 { color: var(--accent-red); margin-bottom: 8px; font-size: 18px; }
+  .alert-box p { color: var(--text-secondary); margin-bottom: 18px; line-height: 1.6; font-size: 13px; }
+
+  /* TOAST */
+  .toast {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: var(--bg-card);
+    border-left: 4px solid var(--accent-green);
+    padding: 12px 18px;
+    border-radius: 5px;
+    box-shadow: var(--shadow);
+    z-index: 999;
+    transform: translateX(400px);
+    transition: transform 0.3s;
+    font-size: 13px;
+  }
+
+  .toast.show { transform: translateX(0); }
+  .toast.error { border-left-color: var(--accent-red); }
+
+  /* PROGRESS BAR */
+  .progress-bar {
+    width: 100%;
+    height: 6px;
+    background: var(--bg-secondary);
+    border-radius: 3px;
+    overflow: hidden;
+    margin-top: 4px;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: var(--accent-cyan);
+    transition: width 0.3s;
+  }
+
+  /* STATUS TIMELINE */
+  .timeline {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 14px 0;
+    position: relative;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: var(--border);
+    z-index: 0;
+  }
+
+  .timeline-step {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    flex: 1;
+  }
+
+  .timeline-dot {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--bg-secondary);
+    border: 2px solid var(--border);
+    margin: 0 auto 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+  }
+
+  .timeline-step.active .timeline-dot {
+    background: var(--accent-cyan);
+    border-color: var(--accent-cyan);
+    color: #001018;
+  }
+
+  .timeline-step.completed .timeline-dot {
+    background: var(--accent-green);
+    border-color: var(--accent-green);
+    color: white;
+  }
+
+  .timeline-label {
+    font-size: 9px;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    .sidebar { width: 100%; height: auto; position: relative; }
+    .main { margin-left: 0; width: 100%; }
+    body { flex-direction: column; }
+    .nav-menu { display: flex; overflow-x: auto; }
+    .nav-item { white-space: nowrap; border-left: none; border-bottom: 3px solid transparent; }
+    .nav-item.active { border-left: none; border-bottom-color: var(--accent-cyan); }
+  }
+</style>
+</head>
+<body>
+
+<aside class="sidebar">
+  <div class="sidebar-header">
+    <h1>🌐 GlobalChain Pro</h1>
+    <p>Supply Chain Management</p>
+  </div>
+  <ul class="nav-menu">
+    <li class="nav-section">Operações</li>
+    <li class="nav-item active" data-section="dashboard">📊 Control Tower</li>
+    <li class="nav-item" data-section="shipments">🚢 Remessas</li>
+    <li class="nav-item" data-section="tracking">📍 Rastreamento</li>
+    <li class="nav-section">Parceiros</li>
+    <li class="nav-item" data-section="suppliers">🏭 Fornecedores</li>
+    <li class="nav-item" data-section="routes">🗺️ Rotas & Modais</li>
+    <li class="nav-section">Inteligência</li>
+    <li class="nav-item" data-section="analytics">📈 Analytics</li>
+    <li class="nav-item" data-section="risks">⚠️ Riscos & Alertas</li>
+  </ul>
+</aside>
+
+<main class="main">
+  <div class="page-header">
+    <div>
+      <h2 id="pageTitle">Control Tower Global</h2>
+      <div class="subtitle" id="pageSubtitle">Visão consolidada da cadeia de suprimentos</div>
+    </div>
+    <div class="date" id="currentDate"></div>
+  </div>
+
+  <!-- DASHBOARD / CONTROL TOWER -->
+  <section id="dashboard" class="section active">
+    <div class="kpi-grid">
+      <div class="kpi-card blue">
+        <div class="kpi-label">📦 Remessas Ativas</div>
+        <div class="kpi-value" id="kpiAtivas">0</div>
+        <div class="kpi-sub">Em trânsito global</div>
+      </div>
+      <div class="kpi-card green">
+        <div class="kpi-label">✅ OTIF (On-Time In-Full)</div>
+        <div class="kpi-value" id="kpiOTIF">0%</div>
+        <div class="kpi-sub">Meta: 95% <span class="kpi-trend trend-up">▲</span></div>
+      </div>
+      <div class="kpi-card cyan">
+        <div class="kpi-label">⏱️ Lead Time Médio</div>
+        <div class="kpi-value" id="kpiLeadTime">0 dias</div>
+        <div class="kpi-sub">Porta a porta</div>
+      </div>
+      <div class="kpi-card purple">
+        <div class="kpi-label">💰 Custo Logístico</div>
+        <div class="kpi-value" id="kpiCusto">US$ 0</div>
+        <div class="kpi-sub">% do revenue: <span id="kpiCustoPerc">0%</span></div>
+      </div>
+      <div class="kpi-card yellow">
+        <div class="kpi-label">🛃 Em Aduana</div>
+        <div class="kpi-value" id="kpiAduana">0</div>
+        <div class="kpi-sub">Clearance pendente</div>
+      </div>
+      <div class="kpi-card red">
+        <div class="kpi-label">🚨 Atrasos Críticos</div>
+        <div class="kpi-value" id="kpiAtrasos">0</div>
+        <div class="kpi-sub">⚠️ Requer ação</div>
+      </div>
+    </div>
+
+    <div class="charts-grid">
+      <div class="chart-card">
+        <h3>🌍 Volume por Origem <span class="tag">TEUs</span></h3>
+        <div class="chart-container"><canvas id="chartOrigem"></canvas></div>
+      </div>
+      <div class="chart-card">
+        <h3>🚚 Performance por Modal <span class="tag">OTIF %</span></h3>
+        <div class="chart-container"><canvas id="chartModal"></canvas></div>
+      </div>
+      <div class="chart-card">
+        <h3>📊 Status da Frota <span class="tag">Real-time</span></h3>
+        <div class="chart-container"><canvas id="chartStatus"></canvas></div>
+      </div>
+      <div class="chart-card">
+        <h3>💵 Custo Logístico por Rota <span class="tag">US$</span></h3>
+        <div class="chart-container"><canvas id="chartCusto"></canvas></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SHIPMENTS -->
+  <section id="shipments" class="section">
+    <div class="form-card">
+      <h3>📋 Registrar Nova Remessa Internacional</h3>
+      <form id="formShipment">
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Nº BL / AWB *</label>
+            <input type="text" id="blNumber" required placeholder="Ex: MAEU12345678">
+          </div>
+          <div class="form-group">
+            <label>Fornecedor *</label>
+            <select id="fornecedor" required><option value="">Selecione...</option></select>
+          </div>
+          <div class="form-group">
+            <label>País Origem *</label>
+            <select id="origem" required><option value="">Selecione...</option></select>
+          </div>
+          <div class="form-group">
+            <label>Porto/Aeroporto Origem *</label>
+            <select id="portoOrigem" required><option value="">Selecione...</option></select>
+          </div>
+          <div class="form-group">
+            <label>País Destino *</label>
+            <select id="destino" required><option value="">Selecione...</option></select>
+          </div>
+          <div class="form-group">
+            <label>Porto/Aeroporto Destino *</label>
+            <select id="portoDestino" required><option value="">Selecione...</option></select>
+          </div>
+          <div class="form-group">
+            <label>Modal *</label>
+            <select id="modal" required>
+              <option value="">Selecione...</option>
+              <option value="Marítimo FCL">Marítimo FCL</option>
+              <option value="Marítimo LCL">Marítimo LCL</option>
+              <option value="Aéreo">Aéreo</option>
+              <option value="Rodoviário">Rodoviário</option>
+              <option value="Ferroviário">Ferroviário</option>
+              <option value="Multimodal">Multimodal</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Incoterm *</label>
+            <select id="incoterm" required>
+              <option value="">Selecione...</option>
+              <option value="EXW">EXW - Ex Works</option>
+              <option value="FOB">FOB - Free On Board</option>
+              <option value="CIF">CIF - Cost, Insurance & Freight</option>
+              <option value="DAP">DAP - Delivered At Place</option>
+              <option value="DDP">DDP - Delivered Duty Paid</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Volume (TEU/CBM) *</label>
+            <input type="number" id="volume" step="0.01" min="0" required placeholder="Ex: 2.5">
+          </div>
+          <div class="form-group">
+            <label>Peso (kg) *</label>
+            <input type="number" id="peso" step="0.01" min="0" required placeholder="Ex: 12500">
+          </div>
+          <div class="form-group">
+            <label>Valor Declarado (US$) *</label>
+            <input type="number" id="valorDeclarado" step="0.01" min="0" required placeholder="Ex: 85000">
+          </div>
+          <div class="form-group">
+            <label>Custo Logístico (US$) *</label>
+            <input type="number" id="custoLogistico" step="0.01" min="0" required placeholder="Ex: 4200">
+          </div>
+          <div class="form-group">
+            <label>Lead Time Previsto (dias) *</label>
+            <input type="number" id="leadTimePrevisto" min="1" required placeholder="Ex: 35">
+          </div>
+          <div class="form-group">
+            <label>Status Atual *</label>
+            <select id="status" required>
+              <option value="">Selecione...</option>
+              <option value="Embarcado">Embarcado</option>
+              <option value="Em Trânsito">Em Trânsito</option>
+              <option value="Em Aduana">Em Aduana</option>
+              <option value="Entregue">Entregue</option>
+              <option value="Atrasado">Atrasado</option>
+              <option value="Bloqueado">Bloqueado</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary">💾 Registrar Remessa</button>
+          <button type="reset" class="btn btn-secondary">Limpar</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="table-card">
+      <h3 style="font-size: 13px; margin-bottom: 14px; color: var(--accent-cyan); text-transform: uppercase; letter-spacing: 1px;">📋 Remessas Registradas</h3>
+      <div class="table-filters">
+        <select id="filtroModal"><option value="">Todos os Modais</option></select>
+        <select id="filtroStatus"><option value="">Todos os Status</option></select>
+        <select id="filtroFornecedor"><option value="">Todos os Fornecedores</option></select>
+        <input type="text" id="filtroBusca" placeholder="🔍 Buscar BL/AWB...">
+      </div>
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>BL/AWB</th>
+              <th>Fornecedor</th>
+              <th>Rota</th>
+              <th>Modal</th>
+              <th>Incoterm</th>
+              <th>Volume</th>
+              <th>Valor (US$)</th>
+              <th>Custo (US$)</th>
+              <th>Lead Time</th>
+              <th>Status</th>
+              <th>Ações</th>
+            </tr>
+          </thead>
+          <tbody id="tabelaShipments"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRACKING -->
+  <section id="tracking" class="section">
+    <div class="form-card">
+      <h3>📍 Rastreamento de Contêiner / BL</h3>
+      <div class="form-grid" style="grid-template-columns: 1fr auto;">
+        <div class="form-group">
+          <label>Nº BL / AWB / Contêiner</label>
+          <input type="text" id="trackingInput" placeholder="Digite o número para rastrear...">
+        </div>
+        <div class="form-group" style="justify-content: flex-end;">
+          <button class="btn btn-primary" onclick="rastrear()">🔍 Rastrear</button>
+        </div>
+      </div>
+    </div>
+    <div id="trackingResult"></div>
+  </section>
+
+  <!-- SUPPLIERS -->
+  <section id="suppliers" class="section">
+    <div class="table-card">
+      <h3 style="font-size: 13px; margin-bottom: 14px; color: var(--accent-cyan); text-transform: uppercase; letter-spacing: 1px;">🏭 Base Global de Fornecedores</h3>
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Fornecedor</th>
+              <th>País</th>
+              <th>Categoria</th>
+              <th>Remessas</th>
+              <th>Volume Total</th>
+              <th>OTIF</th>
+              <th>Lead Time Médio</th>
+              <th>Risco</th>
+            </tr>
+          </thead>
+          <tbody id="tabelaFornecedores"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ROUTES -->
+  <section id="routes" class="section">
+    <div class="charts-grid">
+      <div class="chart-card">
+        <h3>🗺️ Top 5 Rotas por Volume <span class="tag">TEUs</span></h3>
+        <div class="chart-container"><canvas id="chartTopRotas"></canvas></div>
+      </div>
+      <div class="chart-card">
+        <h3>⏱️ Lead Time por Modal <span class="tag">Dias</span></h3>
+        <div class="chart-container"><canvas id="chartLeadTime"></canvas></div>
+      </div>
+    </div>
+    <div class="table-card">
+      <h3 style="font-size: 13px; margin-bottom: 14px; color: var(--accent-cyan); text-transform: uppercase; letter-spacing: 1px;">🛤️ Corredores Logísticos Ativos</h3>
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Rota</th>
+              <th>Modal Predominante</th>
+              <th>Remessas</th>
+              <th>Volume (TEU)</th>
+              <th>Custo Médio</th>
+              <th>Lead Time Médio</th>
+              <th>Confiabilidade</th>
+            </tr>
+          </thead>
+          <tbody id="tabelaRotas"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ANALYTICS -->
+  <section id="analytics" class="section">
+    <div class="charts-grid">
+      <div class="chart-card">
+        <h3>💹 Evolução de Custos Logísticos <span class="tag">US$</span></h3>
+        <div class="chart-container"><canvas id="chartEvolucao"></canvas></div>
+      </div>
+      <div class="chart-card">
+        <h3>📦 Distribuição por Incoterm <span class="tag">%</span></h3>
+        <div class="chart-container"><canvas id="chartIncoterm"></canvas></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RISKS -->
+  <section id="risks" class="section">
+    <div class="kpi-grid">
+      <div class="kpi-card red">
+        <div class="kpi-label">🚨 Alertas Críticos</div>
+        <div class="kpi-value" id="kpiCriticos">0</div>
+        <div class="kpi-sub">Ação imediata</div>
+      </div>
+      <div class="kpi-card orange">
+        <div class="kpi-label">⚠️ Riscos Moderados</div>
+        <div class="kpi-value" id="kpiModerados">0</div>
+        <div class="kpi-sub">Monitorar</div>
+      </div>
+      <div class="kpi-card yellow">
+        <div class="kpi-label">📊 Desvios de Rota</div>
+        <div class="kpi-value" id="kpiDesvios">0</div>
+        <div class="kpi-sub">Lead time acima do previsto</div>
+      </div>
+    </div>
+    <div class="table-card">
+      <h3 style="font-size: 13px; margin-bottom: 14px; color: var(--accent-red); text-transform: uppercase; letter-spacing: 1px;">⚠️ Matriz de Riscos Ativos</h3>
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Severidade</th>
+              <th>BL/AWB</th>
+              <th>Rota</th>
+              <th>Tipo de Risco</th>
+              <th>Impacto</th>
+              <th>Status</th>
+              <th>Ação Recomendada</th>
+            </tr>
+          </thead>
+          <tbody id="tabelaRiscos"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ALERT OVERLAY -->
+<div class="alert-overlay" id="alertOverlay">
+  <div class="alert-box">
+    <div class="alert-icon">🚨</div>
+    <h3 id="alertTitle">Disrupção na Cadeia!</h3>
+    <p id="alertMessage"></p>
+    <button class="btn btn-primary" onclick="fecharAlerta()">Acknowledge</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+'use strict';
+
+// ============ CONFIGURAÇÃO GLOBAL (dados realistas de supply chain) ============
+const CONFIG = {
+  fornecedores: [
+    { nome: 'Foxconn Technology', pais: 'China', categoria: 'Eletrônicos', risco: 'Médio' },
+    { nome: 'Samsung SDI', pais: 'Coreia do Sul', categoria: 'Baterias', risco: 'Baixo' },
+    { nome: 'Bosch GmbH', pais: 'Alemanha', categoria: 'Autopeças', risco: 'Baixo' },
+    { nome: 'TSMC', pais: 'Taiwan', categoria: 'Semicondutores', risco: 'Alto' },
+    { nome: 'Toyota Tsusho', pais: 'Japão', categoria: 'Componentes', risco: 'Baixo' },
+    { nome: 'VinFast', pais: 'Vietnã', categoria: 'Veículos', risco: 'Médio' },
+    { nome: 'Tata Motors', pais: 'Índia', categoria: 'Autopeças', risco: 'Médio' },
+    { nome: 'Flex Ltd.', pais: 'México', categoria: 'Manufatura', risco: 'Baixo' },
+    { nome: 'Siemens AG', pais: 'Alemanha', categoria: 'Automação', risco: 'Baixo' },
+    { nome: 'BYD Company', pais: 'China', categoria: 'Baterias/EV', risco: 'Médio' }
+  ],
+  paises: {
+    'China': { portos: ['Shanghai', 'Shenzhen', 'Ningbo', 'Qingdao'] },
+    'Coreia do Sul': { portos: ['Busan', 'Incheon'] },
+    'Japão': { portos: ['Tokyo', 'Yokohama', 'Kobe'] },
+    'Taiwan': { portos: ['Kaohsiung', 'Keelung'] },
+    'Vietnã': { portos: ['Hai Phong', 'Ho Chi Minh'] },
+    'Índia': { portos: ['Mumbai', 'Chennai', 'Nhava Sheva'] },
+    'Alemanha': { portos: ['Hamburg', 'Bremerhaven'] },
+    'Holanda': { portos: ['Rotterdam'] },
+    'México': { portos: ['Manzanillo', 'Lazaro Cardenas'] },
+    'EUA': { portos: ['Los Angeles', 'Long Beach', 'New York'] },
+    'Brasil': { portos: ['Santos', 'Paranaguá', 'Itajaí'] }
+  },
+  revenueBase: 12500000 // US$ para cálculo de % custo logístico
+};
+
+const STORAGE_KEY = 'globalchain_shipments';
+
+// ============ ESTADO ============
+let shipments = [];
+let charts = {};
+
+// ============ PERSISTÊNCIA ============
+const Storage = {
+  salvar() { localStorage.setItem(STORAGE_KEY, JSON.stringify(shipments)); },
+  carregar() {
+    const data = localStorage.getItem(STORAGE_KEY);
+    shipments = data ? JSON.parse(data) : [];
+  }
+};
+
+// ============ UTILITÁRIOS ============
+const Utils = {
+  formatUSD(value) {
+    return new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 }).format(value);
+  },
+  formatNumber(n, decimals = 0) {
+    return new Intl.NumberFormat('en-US', { maximumFractionDigits: decimals }).format(n);
+  },
+  gerarId() {
+    return Date.now().toString(36) + Math.random().toString(36).substr(2, 5);
+  },
+  calcularOTIF() {
+    if (shipments.length === 0) return 0;
+    const entregues = shipments.filter(s => s.status === 'Entregue');
+    if (entregues.length === 0) return 0;
+    const onTime = entregues.filter(s => s.leadTimeReal <= s.leadTimePrevisto).length;
+    return (onTime / entregues.length) * 100;
+  },
+  calcularLeadTimeMedio() {
+    const ativos = shipments.filter(s => s.leadTimeReal > 0);
+    if (ativos.length === 0) return 0;
+    return ativos.reduce((s, sh) => s + sh.leadTimeReal, 0) / ativos.length;
+  }
+};
+
+// ============ NAVEGAÇÃO ============
+document.querySelectorAll('.nav-item').forEach(item => {
+  item.addEventListener('click', () => {
+    document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    item.classList.add('active');
+    const section = item.dataset.section;
+    document.getElementById(section).classList.add('active');
+    const titles = {
+      dashboard: ['Control Tower Global', 'Visão consolidada da cadeia de suprimentos'],
+      shipments: ['Gestão de Remessas', 'Registro e acompanhamento de cargas internacionais'],
+      tracking: ['Rastreamento', 'Tracking em tempo real de contêineres e BLs'],
+      suppliers: ['Base de Fornecedores', 'Performance e risco de fornecedores globais'],
+      routes: ['Rotas & Modais', 'Análise de corredores logísticos'],
+      analytics: ['Analytics', 'Inteligência de dados logísticos'],
+      risks: ['Riscos & Alertas', 'Matriz de disrupções e gargalos']
+    };
+    document.getElementById('pageTitle').textContent = titles[section][0];
+    document.getElementById('pageSubtitle').textContent = titles[section][1];
+    if (section === 'analytics') renderizarAnalytics();
+    if (section === 'routes') renderizarRotas();
+    if (section === 'suppliers') renderizarFornecedores();
+    if (section === 'risks') renderizarRiscos();
+  });
+});
+
+// ============ POPULAR SELECTS ============
+function popularSelects() {
+  const selForn = document.getElementById('fornecedor');
+  const selOrigem = document.getElementById('origem');
+  const selDestino = document.getElementById('destino');
+  const filtroModal = document.getElementById('filtroModal');
+  const filtroStatus = document.getElementById('filtroStatus');
+  const filtroForn = document.getElementById('filtroFornecedor');
+
+  CONFIG.fornecedores.forEach(f => {
+    selForn.innerHTML += `<option value="${f.nome}">${f.nome} (${f.pais})</option>`;
+    filtroForn.innerHTML += `<option value="${f.nome}">${f.nome}</option>`;
+  });
+
+  Object.keys(CONFIG.paises).forEach(p => {
+    selOrigem.innerHTML += `<option value="${p}">${p}</option>`;
+    selDestino.innerHTML += `<option value="${p}">${p}</option>`;
+  });
+
+  ['Marítimo FCL', 'Marítimo LCL', 'Aéreo', 'Rodoviário', 'Ferroviário', 'Multimodal'].forEach(m => {
+    filtroModal.innerHTML += `<option value="${m}">${m}</option>`;
+  });
+
+  ['Embarcado', 'Em Trânsito', 'Em Aduana', 'Entregue', 'Atrasado', 'Bloqueado'].forEach(s => {
+    filtroStatus.innerHTML += `<option value="${s}">${s}</option>`;
+  });
+}
+
+// Portos dinâmicos
+document.getElementById('origem').addEventListener('change', (e) => {
+  const sel = document.getElementById('portoOrigem');
+  sel.innerHTML = '<option value="">Selecione...</option>';
+  if (CONFIG.paises[e.target.value]) {
+    CONFIG.paises[e.target.value].portos.forEach(p => {
+      sel.innerHTML += `<option value="${p}">${p}</option>`;
+    });
+  }
+});
+
+document.getElementById('destino').addEventListener('change', (e) => {
+  const sel = document.getElementById('portoDestino');
+  sel.innerHTML = '<option value="">Selecione...</option>';
+  if (CONFIG.paises[e.target.value]) {
+    CONFIG.paises[e.target.value].portos.forEach(p => {
+      sel.innerHTML += `<option value="${p}">${p}</option>`;
+    });
+  }
+});
+
+// ============ SUBMIT SHIPMENT ============
+document.getElementById('formShipment').addEventListener('submit', (e) => {
+  e.preventDefault();
+
+  const leadTimePrevisto = parseInt(document.getElementById('leadTimePrevisto').value);
+  const status = document.getElementById('status').value;
+
+  // Simula lead time real baseado no status
+  let leadTimeReal = leadTimePrevisto;
+  if (status === 'Entregue') leadTimeReal = Math.round(leadTimePrevisto * (0.85 + Math.random() * 0.4));
+  else if (status === 'Atrasado') leadTimeReal = Math.round(leadTimePrevisto * (1.3 + Math.random() * 0.5));
+  else if (status === 'Em Trânsito') leadTimeReal = Math.round(leadTimePrevisto * (0.4 + Math.random() * 0.3));
+  else if (status === 'Em Aduana') leadTimeReal = Math.round(leadTimePrevisto * 0.85);
+  else if (status === 'Embarcado') leadTimeReal = Math.round(leadTimePrevisto * 0.15);
+
+  const shipment = {
+    id: Utils.gerarId(),
+    blNumber: document.getElementById('blNumber').value.toUpperCase(),
+    fornecedor: document.getElementById('fornecedor').value,
+    origem: document.getElementById('origem').value,
+    portoOrigem: document.getElementById('portoOrigem').value,
+    destino: document.getElementById('destino').value,
+    portoDestino: document.getElementById('portoDestino').value,
+    modal: document.getElementById('modal').value,
+    incoterm: document.getElementById('incoterm').value,
+    volume: parseFloat(document.getElementById('volume').value),
+    peso: parseFloat(document.getElementById('peso').value),
+    valorDeclarado: parseFloat(document.getElementById('valorDeclarado').value),
+    custoLogistico: parseFloat(document.getElementById('custoLogistico').value),
+    leadTimePrevisto,
+    leadTimeReal,
+    status,
+    dataRegistro: new Date().toISOString()
+  };
+
+  shipments.push(shipment);
+  Storage.salvar();
+  atualizarTudo();
+  e.target.reset();
+
+  showToast('✅ Remessa registrada com sucesso');
+
+  // ALERTA DE DISRUPÇÃO - Regra de negócio
+  if (status === 'Atrasado' || status === 'Bloqueado') {
+    const motivo = status === 'Atrasado' ? 'atraso significativo no lead time' : 'bloqueio operacional';
+    document.getElementById('alertTitle').textContent = status === 'Atrasado' ? '🚨 Atraso Crítico!' : '🛑 Carga Bloqueada!';
+    document.getElementById('alertMessage').innerHTML = 
+      `A remessa <strong>${shipment.blNumber}</strong> do fornecedor <strong>${shipment.fornecedor}</strong> na rota <strong>${shipment.portoOrigem} → ${shipment.portoDestino}</strong> apresenta ${motivo}.<br><br>
+      📊 <strong>Impacto:</strong> Lead time real de <strong>${shipment.leadTimeReal} dias</strong> vs. previsto de ${shipment.leadTimePrevisto} dias.<br>
+      💰 <strong>Valor em risco:</strong> ${Utils.formatUSD(shipment.valorDeclarado)}<br><br>
+      <em>⚠️ Disrupção na cadeia — acionar protocolo de contingência.</em>`;
+    document.getElementById('alertOverlay').classList.add('active');
+  }
+});
+
+function fecharAlerta() {
+  document.getElementById('alertOverlay').classList.remove('active');
+}
+
+// ============ TOAST ============
+function showToast(msg, error = false) {
+  const toast = document.getElementById('toast');
+  toast.textContent = msg;
+  toast.classList.toggle('error', error);
+  toast.classList.add('show');
+  setTimeout(() => toast.classList.remove('show'), 3000);
+}
+
+// ============ FILTROS ============
+['filtroModal', 'filtroStatus', 'filtroFornecedor', 'filtroBusca'].forEach(id => {
+  document.getElementById(id).addEventListener('input', renderizarTabelaShipments);
+});
+
+// ============ TABELA SHIPMENTS ============
+function renderizarTabelaShipments() {
+  const tbody = document.getElementById('tabelaShipments');
+  const fM = document.getElementById('filtroModal').value;
+  const fS = document.getElementById('filtroStatus').value;
+  const fF = document.getElementById('filtroFornecedor').value;
+  const fB = document.getElementById('filtroBusca').value.toLowerCase();
+
+  const filtradas = shipments.filter(s =>
+    (!fM || s.modal === fM) &&
+    (!fS || s.status === fS) &&
+    (!fF || s.fornecedor === fF) &&
+    (!fB || s.blNumber.toLowerCase().includes(fB))
+  ).sort((a, b) => new Date(b.dataRegistro) - new Date(a.dataRegistro));
+
+  if (filtradas.length === 0) {
+    tbody.innerHTML = `<tr><td colspan="11" style="text-align:center; padding:40px; color: var(--text-secondary);">Nenhuma remessa encontrada</td></tr>`;
+    return;
+  }
+
+  tbody.innerHTML = filtradas.map(s => {
+    const badgeStatus = {
+      'Embarcado': 'badge-embarcado',
+      'Em Trânsito': 'badge-transito',
+      'Em Aduana': 'badge-aduana',
+      'Entregue': 'badge-entregue',
+      'Atrasado': 'badge-atrasado',
+      'Bloqueado': 'badge-bloqueado'
+    }[s.status];
+
+    const badgeModal = {
+      'Marítimo FCL': 'badge-maritimo',
+      'Marítimo LCL': 'badge-maritimo',
+      'Aéreo': 'badge-aereo',
+      'Rodoviário': 'badge-rodoviario',
+      'Ferroviário': 'badge-ferroviario',
+      'Multimodal': 'badge-maritimo'
+    }[s.modal];
+
+    const atrasoTag = s.leadTimeReal > s.leadTimePrevisto ? 
+      `<span class="kpi-trend trend-down">+${s.leadTimeReal - s.leadTimePrevisto}d</span>` : '';
+
+    return `
+      <tr>
+        <td><strong>${s.blNumber}</strong></td>
+        <td>${s.fornecedor}</td>
+        <td>${s.portoOrigem} → ${s.portoDestino}</td>
+        <td><span class="badge ${badgeModal}">${s.modal}</span></td>
+        <td>${s.incoterm}</td>
+        <td>${s.volume} TEU</td>
+        <td>${Utils.formatUSD(s.valorDeclarado)}</td>
+        <td>${Utils.formatUSD(s.custoLogistico)}</td>
+        <td>${s.leadTimeReal}/${s.leadTimePrevisto}d ${atrasoTag}</td>
+        <td><span class="badge ${badgeStatus}">${s.status}</span></td>
+        <td><button class="btn btn-danger" onclick="excluirShipment('${s.id}')">Excluir</button></td>
+      </tr>
+    `;
+  }).join('');
+}
+
+function excluirShipment(id) {
+  if (!confirm('Excluir esta remessa?')) return;
+  shipments = shipments.filter(s => s.id !== id);
+  Storage.salvar();
+  atualizarTudo();
+  showToast('🗑️ Remessa excluída');
+}
+
+// ============ KPIs ============
+function renderizarKPIs() {
+  const ativas = shipments.filter(s => !['Entregue'].includes(s.status)).length;
+  const otif = Utils.calcularOTIF();
+  const leadTime = Utils.calcularLeadTimeMedio();
+  const custoTotal = shipments.reduce((s, sh) => s + sh.custoLogistico, 0);
+  const custoPerc = (custoTotal / CONFIG.revenueBase) * 100;
+  const aduana = shipments.filter(s => s.status === 'Em Aduana').length;
+  const atrasos = shipments.filter(s => s.status === 'Atrasado' || s.status === 'Bloqueado').length;
+
+  document.getElementById('kpiAtivas').textContent = ativas;
+  document.getElementById('kpiOTIF').textContent = otif.toFixed(1) + '%';
+  document.getElementById('kpiLeadTime').textContent = Math.round(leadTime) + ' dias';
+  document.getElementById('kpiCusto').textContent = Utils.formatUSD(custoTotal);
+  document.getElementById('kpiCustoPerc').textContent = custoPerc.toFixed(1) + '%';
+  document.getElementById('kpiAduana').textContent = aduana;
+  document.getElementById('kpiAtrasos').textContent = atrasos;
+}
+
+// ============ GRÁFICOS ============
+const chartDefaults = {
+  responsive: true,
+  maintainAspectRatio: false,
+  plugins: { legend: { labels: { color: '#8b9bb4', font: { size: 10 } } } }
+};
+
+function renderizarGraficos() {
+  // Volume por Origem
+  const volOrigem = {};
+  shipments.forEach(s => volOrigem[s.origem] = (volOrigem[s.origem] || 0) + s.volume);
+
+  if (charts.origem) charts.origem.destroy();
+  charts.origem = new Chart(document.getElementById('chartOrigem'), {
+    type: 'bar',
+    data: {
+      labels: Object.keys(volOrigem),
+      datasets: [{
+        label: 'TEUs',
+        data: Object.values(volOrigem),
+        backgroundColor: '#06b6d4',
+        borderRadius: 4
+      }]
+    },
+    options: {
+      ...chartDefaults,
+      plugins: { ...chartDefaults.plugins, legend: { display: false } },
+      scales: {
+        y: { ticks: { color: '#8b9bb4' }, grid: { color: '#1e3a5f' } },
+        x: { ticks: { color: '#8b9bb4', font: { size: 9 } }, grid: { display: false } }
+      }
+    }
+  });
+
+  // OTIF por Modal
+  const otifModal = {};
+  const modais = ['Marítimo FCL', 'Marítimo LCL', 'Aéreo', 'Rodoviário', 'Ferroviário', 'Multimodal'];
+  modais.forEach(m => {
+    const entregues = shipments.filter(s => s.modal === m && s.status === 'Entregue');
+    if (entregues.length > 0) {
+      const onTime = entregues.filter(s => s.leadTimeReal <= s.leadTimePrevisto).length;
+      otifModal[m] = (onTime / entregues.length) * 100;
+    }
+  });
+
+  if (charts.modal) charts.modal.destroy();
+  charts.modal = new Chart(document.getElementById('chartModal'), {
+    type: 'bar',
+    data: {
+      labels: Object.keys(otifModal).map(m => m.split(' ')[0]),
+      datasets: [{
+        label: 'OTIF %',
+        data: Object.values(otifModal),
+        backgroundColor: ctx => {
+          const v = ctx.parsed?.y || 0;
+          return v >= 95 ? '#10b981' : v >= 85 ? '#f59e0b' : '#ef4444';
+        },
+        borderRadius: 4
+      }]
+    },
+    options: {
+      ...chartDefaults,
+      plugins: { ...chartDefaults.plugins, legend: { display: false } },
+      scales: {
+        y: { max: 100, ticks: { color: '#8b9bb4', callback: v => v + '%' }, grid: { color: '#1e3a5f' } },
+        x: { ticks: { color: '#8b9bb4' }, grid: { display: false } }
+      }
+    }
+  });
+
+  // Status da Frota
+  const statusCount = { 'Embarcado': 0, 'Em Trânsito': 0, 'Em Aduana': 0, 'Entregue': 0, 'Atrasado': 0, 'Bloqueado': 0 };
+  shipments.forEach(s => statusCount[s.status]++);
+
+  if (charts.status) charts.status.destroy();
+  charts.status = new Chart(document.getElementById('chartStatus'), {
+    type: 'doughnut',
+    data: {
+      labels: Object.keys(statusCount),
+      datasets: [{
+        data: Object.values(statusCount),
+        backgroundColor: ['#06b6d4', '#3b82f6', '#f59e0b', '#10b981', '#ef4444', '#8b5cf6'],
+        borderWidth: 0
+      }]
+    },
+    options: chartDefaults
+  });
+
+  // Custo por Rota
+  const custoRota = {};
+  shipments.forEach(s => {
+    const rota = `${s.portoOrigem} → ${s.portoDestino}`;
+    custoRota[rota] = (custoRota[rota] || 0) + s.custoLogistico;
+  });
+  const topRotas = Object.entries(custoRota).sort((a, b) => b[1] - a[1]).slice(0, 6);
+
+  if (charts.custo) charts.custo.destroy();
+  charts.custo = new Chart(document.getElementById('chartCusto'), {
+    type: 'bar',
+    data: {
+      labels: topRotas.map(r => r[0]),
+      datasets: [{
+        label: 'Custo (US$)',
+        data: topRotas.map(r => r[1]),
+        backgroundColor: '#8b5cf6',
+        borderRadius: 4
+      }]
+    },
+    options: {
+      ...chartDefaults,
+      indexAxis: 'y',
+      plugins: { ...chartDefaults.plugins, legend: { display: false } },
+      scales: {
+        y: { ticks: { color: '#8b9bb4', font: { size: 9 } }, grid: { display: false } },
+        x: { ticks: { color: '#8b9bb4', callback: v => 'US$' + (v/1000).toFixed(0) + 'k' }, grid: { color: '#1e3a5f' } }
+      }
+    }
+  });
+}
+
+// ============ TRACKING ============
+function rastrear() {
+  const query = document.getElementById('trackingInput').value.toUpperCase().trim();
+  const container = document.getElementById('trackingResult');
+
+  if (!query) {
+    container.innerHTML = '';
+    return;
+  }
+
+  const found = shipments.find(s => s.blNumber.includes(query));
+  if (!found) {
+    container.innerHTML = `<div class="form-card" style="border-color: var(--accent-red);"><p style="color: var(--accent-red);">❌ Remessa não encontrada: ${query}</p></div>`;
+    return;
+  }
+
+  const etapas = ['Embarcado', 'Em Trânsito', 'Em Aduana', 'Entregue'];
+  const statusIdx = Math.max(0, etapas.indexOf(found.status));
+  const isAtraso = found.status === 'Atrasado' || found.status === 'Bloqueado';
+
+  container.innerHTML = `
+    <div class="form-card">
+      <h3>📍 Tracking: ${found.blNumber}</h3>
+      <div class="form-grid" style="margin-bottom: 20px;">
+        <div><div class="kpi-label">Rota</div><div style="font-size: 14px; font-weight: 600;">${found.portoOrigem} → ${found.portoDestino}</div></div>
+        <div><div class="kpi-label">Modal</div><div style="font-size: 14px;">${found.modal}</div></div>
+        <div><div class="kpi-label">Incoterm</div><div style="font-size: 14px;">${found.incoterm}</div></div>
+        <div><div class="kpi-label">Status</div><div><span class="badge badge-${found.status === 'Atrasado' ? 'atrasado' : found.status === 'Entregue' ? 'entregue' : 'transito'}">${found.status}</span></div></div>
+        <div><div class="kpi-label">Lead Time</div><div style="font-size: 14px;">${found.leadTimeReal}/${found.leadTimePrevisto} dias</div></div>
+        <div><div class="kpi-label">Valor</div><div style="font-size: 14px;">${Utils.formatUSD(found.valorDeclarado)}</div></div>
+      </div>
+      <div class="timeline">
+        ${etapas.map((etapa, i) => {
+          let cls = '';
+          if (i < statusIdx) cls = 'completed';
+          else if (i === statusIdx && !isAtraso) cls = 'active';
+          const icon = i === 0 ? '🚢' : i === 1 ? '🌊' : i === 2 ? '🛃' : '✅';
+          return `<div class="timeline-step ${cls}"><div class="timeline-dot">${icon}</div><div class="timeline-label">${etapa}</div></div>`;
+        }).join('')}
+      </div>
+      ${isAtraso ? `<div style="margin-top: 16px; padding: 12px; background: rgba(239,68,68,0.1); border-left: 3px solid var(--accent-red); border-radius: 4px;">
+        <strong style="color: var(--accent-red);">⚠️ Disrupção detectada</strong>
+        <p style="color: var(--text-secondary); font-size: 12px; margin-top: 4px;">Lead time excedido em ${found.leadTimeReal - found.leadTimePrevisto} dias. Acionar protocolo de contingência.</p>
+      </div>` : ''}
+    </div>
+  `;
+}
+
+// ============ FORNECEDORES ============
+function renderizarFornecedores() {
+  const tbody = document.getElementById('tabelaFornecedores');
+  const dados = CONFIG.fornecedores.map(f => {
+    const remessas = shipments.filter(s => s.fornecedor === f.nome);
+    const volume = remessas.reduce((s, sh) => s + sh.volume, 0);
+    const entregues = remessas.filter(s => s.status === 'Entregue');
+    const onTime = entregues.filter(s => s.leadTimeReal <= s.leadTimePrevisto).length;
+    const otif = entregues.length > 0 ? (onTime / entregues.length * 100) : 0;
+    const leadTime = remessas.length > 0 ? remessas.reduce((s, sh) => s + sh.leadTimeReal, 0) / remessas.length : 0;
+    const corRisco = { 'Baixo': 'var(--accent-green)', 'Médio': 'var(--accent-yellow)', 'Alto': 'var(--accent-red)' }[f.risco];
+    return { ...f, remessas: remessas.length, volume, otif, leadTime, corRisco };
+  });
+
+  tbody.innerHTML = dados.map(f => `
+    <tr>
+      <td><strong>${f.nome}</strong></td>
+      <td>${f.pais}</td>
+      <td>${f.categoria}</td>
+      <td>${f.remessas}</td>
+      <td>${f.volume.toFixed(1)} TEU</td>
+      <td>${f.otif > 0 ? f.otif.toFixed(1) + '%' : '-'}</td>
+      <td>${f.leadTime > 0 ? Math.round(f.leadTime) + ' dias' : '-'}</td>
+      <td><span style="color: ${f.corRisco}; font-weight: 600;">● ${f.risco}</span></td>
+    </tr>
+  `).join('');
+}
+
+// ============ ROTAS ============
+function renderizarRotas() {
+  const rotasMap = {};
+  shipments.forEach(s => {
+    const rota = `${s.portoOrigem} → ${s.portoDestino}`;
+    if (!rotasMap[rota]) rotasMap[rota] = { modais: {}, volume: 0, custo: 0, leadTime: 0, count: 0 };
+    rotasMap[rota].modais[s.modal] = (rotasMap[rota].modais[s.modal] || 0) + 1;
+    rotasMap[rota].volume += s.volume;
+    rotasMap[rota].custo += s.custoLogistico;
+    rotasMap[rota].leadTime += s.leadTimeReal;
+    rotasMap[rota].count++;
+  });
+
+  const rotas = Object.entries(rotasMap).map(([nome, d]) => {
+    const modalPred = Object.entries(d.modais).sort((a, b) => b[1] - a[1])[0][0];
+    const confiabilidade = d.count > 0 ? ((d.count - shipments.filter(s => `${s.portoOrigem} → ${s.portoDestino}` === nome && s.status === 'Atrasado').length) / d.count * 100) : 0;
+    return {
+      nome, modalPred, count: d.count, volume: d.volume,
+      custoMedio: d.custo / d.count, leadTimeMedio: d.leadTime / d.count,
+      confiabilidade
+    };
+  }).sort((a, b) => b.volume - a.volume);
+
+  // Top 5 rotas chart
+  if (charts.topRotas) charts.topRotas.destroy();
+  charts.topRotas = new Chart(document.getElementById('chartTopRotas'), {
+    type: 'bar',
+    data: {
+      labels: rotas.slice(0, 5).map(r => r.nome),
+      datasets: [{
+        label: 'TEUs',
+        data: rotas.slice(0, 5).map(r => r.volume),
+        backgroundColor: '#06b6d4',
+        borderRadius: 4
+      }]
+    },
+    options: {
+      ...chartDefaults,
+      indexAxis: 'y',
+      plugins: { ...chartDefaults.plugins, legend: { display: false } },
+      scales: {
+        y: { ticks: { color: '#8b9bb4', font: { size: 10 } }, grid: { display: false } },
+        x: { ticks: { color: '#8b9bb4' }, grid: { color: '#1e3a5f' } }
+      }
+    }
+  });
+
+  // Lead time por modal
+  const ltModal = {};
+  const modais = ['Marítimo FCL', 'Marítimo LCL', 'Aéreo', 'Rodoviário', 'Ferroviário'];
+  modais.forEach(m => {
+    const sh = shipments.filter(s => s.modal === m);
+    if (sh.length > 0) ltModal[m] = sh.reduce((s, x) => s + x.leadTimeReal, 0) / sh.length;
+  });
+
+  if (charts.leadTime) charts.leadTime.destroy();
+  charts.leadTime = new Chart(document.getElementById('chartLeadTime'), {
+    type: 'bar',
+    data: {
+      labels: Object.keys(ltModal).map(m => m.split(' ')[0]),
+      datasets: [{
+        label: 'Dias',
+        data: Object.values(ltModal),
+        backgroundColor: ['#3b82f6', '#3b82f6', '#8b5cf6', '#f59e0b', '#10b981'],
+        borderRadius: 4
+      }]
+    },
+    options: {
+      ...chartDefaults,
+      plugins: { ...chartDefaults.plugins, legend: { display: false } },
+      scales: {
+        y: { ticks: { color: '#8b9bb4' }, grid: { color: '#1e3a5f' } },
+        x: { ticks: { color: '#8b9bb4' }, grid: { display: false } }
+      }
+    }
+  });
+
+  const tbody = document.getElementById('tabelaRotas');
+  tbody.innerHTML = rotas.map(r => `
+    <tr>
+      <td><strong>${r.nome}</strong></td>
+      <td><span class="badge badge-${r.modalPred.toLowerCase().includes('marít') ? 'maritimo' : r.modalPred.toLowerCase().includes('aér') ? 'aereo' : 'rodoviario'}">${r.modalPred}</span></td>
+      <td>${r.count}</td>
+      <td>${r.volume.toFixed(1)} TEU</td>
+      <td>${Utils.formatUSD(r.custoMedio)}</td>
+      <td>${Math.round(r.leadTimeMedio)} dias</td>
+      <td>
+        <div style="display: flex; align-items: center; gap: 8px;">
+          <div class="progress-bar" style="flex: 1;"><div class="progress-fill" style="width: ${r.confabilidade}%; background: ${r.confabilidade >= 90 ? 'var(--accent-green)' : r.confabilidade >= 75 ? 'var(--accent-yellow)' : 'var(--accent-red)'};"></div></div>
+          <span style="font-size: 11px;">${r.confabilidade.toFixed(0)}%</span>
+        </div>
+      </td>
+    </tr>
+  `).join('');
+}
+
+// ============ ANALYTICS ============
+function renderizarAnalytics() {
+  // Evolução de custos (simulada por mês)
+  const meses = ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun'];
+  const custos = meses.map(() => Math.round(15000 + Math.random() * 30000));
+
+  if (charts.evolucao) charts.evolucao.destroy();
+  charts.evolucao = new Chart(document.getElementById('chartEvolucao'), {
+    type: 'line',
+    data: {
+      labels: meses,
+      datasets: [{
+        label: 'Custo Logístico (US$)',
+        data: custos,
+        borderColor: '#06b6d4',
+        backgroundColor: 'rgba(6, 182, 212, 0.1)',
+        fill: true,
+        tension: 0.4,
+        pointRadius: 4,
+        pointBackgroundColor: '#06b6d4'
+      }]
+    },
+    options: {
+      ...chartDefaults,
+      scales: {
+        y: { ticks: { color: '#8b9bb4', callback: v => 'US$' + (v/1000).toFixed(0) + 'k' }, grid: { color: '#1e3a5f' } },
+        x: { ticks: { color: '#8b9bb4' }, grid: { display: false } }
+      }
+    }
+  });
+
+  // Incoterms
+  const incoterms = {};
+  shipments.forEach(s => incoterms[s.incoterm] = (incoterms[s.incoterm] || 0) + 1);
+
+  if (charts.incoterm) charts.incoterm.destroy();
+  charts.incoterm = new Chart(document.getElementById('chartIncoterm'), {
+    type: 'pie',
+    data: {
+      labels: Object.keys(incoterms),
+      datasets: [{
+        data: Object.values(incoterms),
+        backgroundColor: ['#06b6d4', '#3b82f6', '#8b5cf6', '#10b981', '#f59e0b'],
+        borderWidth: 0
+      }]
+    },
+    options: chartDefaults
+  });
+}
+
+// ============ RISCOS ============
+function renderizarRiscos() {
+  const criticos = shipments.filter(s => s.status === 'Atrasado' || s.status === 'Bloqueado').length;
+  const moderados = shipments.filter(s => s.leadTimeReal > s.leadTimePrevisto * 1.1 && s.status !== 'Entregue').length;
+  const desvios = shipments.filter(s => s.leadTimeReal > s.leadTimePrevisto && s.status === 'Entregue').length;
+
+  document.getElementById('kpiCriticos').textContent = criticos;
+  document.getElementById('kpiModerados').textContent = moderados;
+  document.getElementById('kpiDesvios').textContent = desvios;
+
+  const riscos = shipments
+    .filter(s => s.status === 'Atrasado' || s.status === 'Bloqueado' || s.leadTimeReal > s.leadTimePrevisto)
+    .map(s => {
+      let severidade = 'Alta', tipo = 'Atraso operacional', impacto = 'Impacto no SLA', acao = 'Contatar carrier';
+      if (s.status === 'Bloqueado') { severidade = 'Crítica'; tipo = 'Bloqueio aduaneiro'; impacto = 'Carga parada'; acao = 'Acionar despachante'; }
+      else if (s.leadTimeReal > s.leadTimePrevisto * 1.3) { severidade = 'Alta'; tipo = 'Atraso severo'; impacto = 'Ruptura de estoque'; acao = 'Avaliar frete aéreo emergencial'; }
+      else if (s.leadTimeReal > s.leadTimePrevisto) { severidade = 'Média'; tipo = 'Atraso moderado'; impacto = 'Lead time estendido'; acao = 'Monitorar'; }
+      return { ...s, severidade, tipo, impacto, acao };
+    });
+
+  const tbody = document.getElementById('tabelaRiscos');
+  if (riscos.length === 0) {
+    tbody.innerHTML = `<tr><td colspan="7" style="text-align:center; padding:40px; color: var(--accent-green);">✅ Nenhum risco ativo na cadeia</td></tr>`;
+    return;
+  }
+
+  tbody.innerHTML = riscos.map(r => {
+    const corSev = r.severidade === 'Crítica' ? 'var(--accent-red)' : r.severidade === 'Alta' ? 'var(--accent-orange)' : 'var(--accent-yellow)';
+    return `
+      <tr>
+        <td><strong style="color: ${corSev};">● ${r.severidade}</strong></td>
+        <td><strong>${r.blNumber}</strong></td>
+        <td>${r.portoOrigem} → ${r.portoDestino}</td>
+        <td>${r.tipo}</td>
+        <td>${r.impacto}</td>
+        <td><span class="badge badge-${r.status === 'Atrasado' ? 'atrasado' : r.status === 'Bloqueado' ? 'bloqueado' : 'transito'}">${r.status}</span></td>
+        <td style="font-size: 11px;">${r.acao}</td>
+      </tr>
+    `;
+  }).join('');
+}
+
+// ============ ATUALIZAÇÃO GERAL ============
+function atualizarTudo() {
+  renderizarKPIs();
+  renderizarGraficos();
+  renderizarTabelaShipments();
+}
+
+// ============ DADOS DE EXEMPLO ============
+function carregarDadosExemplo() {
+  if (shipments.length > 0) return;
+  const exemplos = [
+    { blNumber: 'MAEU78234519', fornecedor: 'Foxconn Technology', origem: 'China', portoOrigem: 'Shanghai', destino: 'Brasil', portoDestino: 'Santos', modal: 'Marítimo FCL', incoterm: 'FOB', volume: 4.5, peso: 22000, valorDeclarado: 285000, custoLogistico: 8500, leadTimePrevisto: 38, leadTimeReal: 35, status: 'Entregue' },
+    { blNumber: 'HLCU99123847', fornecedor: 'Samsung SDI', origem: 'Coreia do Sul', portoOrigem: 'Busan', destino: 'Alemanha', portoDestino: 'Hamburg', modal: 'Marítimo FCL', incoterm: 'CIF', volume: 3.2, peso: 18500, valorDeclarado: 420000, custoLogistico: 12300, leadTimePrevisto: 32, leadTimeReal: 48, status: 'Atrasado' },
+    { blNumber: 'KGLU55678234', fornecedor: 'Bosch GmbH', origem: 'Alemanha', portoOrigem: 'Bremerhaven', destino: 'México', portoDestino: 'Manzanillo', modal: 'Marítimo LCL', incoterm: 'DAP', volume: 1.8, peso: 8200, valorDeclarado: 156000, custoLogistico: 5400, leadTimePrevisto: 28, leadTimeReal: 26, status: 'Entregue' },
+    { blNumber: 'TSMC22345678', fornecedor: 'TSMC', origem: 'Taiwan', portoOrigem: 'Kaohsiung', destino: 'EUA', portoDestino: 'Los Angeles', modal: 'Aéreo', incoterm: 'CIP', volume: 0.4, peso: 1200, valorDeclarado: 890000, custoLogistico: 28500, leadTimePrevisto: 5, leadTimeReal: 5, status: 'Entregue' },
+    { blNumber: 'CMDU88765432', fornecedor: 'VinFast', origem: 'Vietnã', portoOrigem: 'Hai Phong', destino: 'Alemanha', portoDestino: 'Hamburg', modal: 'Marítimo FCL', incoterm: 'FOB', volume: 6.0, peso: 28000, valorDeclarado: 340000, custoLogistico: 15200, leadTimePrevisto: 35, leadTimeReal: 30, status: 'Em Trânsito' },
+    { blNumber: 'MAEU44556677', fornecedor: 'Tata Motors', origem: 'Índia', portoOrigem: 'Nhava Sheva', destino: 'Brasil', portoDestino: 'Paranaguá', modal: 'Marítimo FCL', incoterm: 'CIF', volume: 2.8, peso: 14500, valorDeclarado: 178000, custoLogistico: 7800, leadTimePrevisto: 30, leadTimeReal: 25, status: 'Em Aduana' },
+    { blNumber: 'COSU99887766', fornecedor: 'BYD Company', origem: 'China', portoOrigem: 'Shenzhen', destino: 'Holanda', portoDestino: 'Rotterdam', modal: 'Marítimo FCL', incoterm: 'FOB', volume: 5.2, peso: 26000, valorDeclarado: 520000, custoLogistico: 14800, leadTimePrevisto: 33, leadTimeReal: 52, status: 'Bloqueado' },
+    { blNumber: 'EGLV11223344', fornecedor: 'Flex Ltd.', origem: 'México', portoOrigem: 'Lazaro Cardenas', destino: 'EUA', portoDestino: 'Long Beach', modal: 'Rodoviário', incoterm: 'DAP', volume: 1.2, peso: 6800, valorDeclarado: 95000, custoLogistico: 2800, leadTimePrevisto: 7, leadTimeReal: 6, status: 'Entregue' },
+    { blNumber: 'HDMU55667788', fornecedor: 'Siemens AG', origem: 'Alemanha', portoOrigem: 'Hamburg', destino: 'Brasil', portoDestino: 'Santos', modal: 'Marítimo LCL', incoterm: 'CIF', volume: 2.1, peso: 9800, valorDeclarado: 245000, custoLogistico: 8900, leadTimePrevisto: 30, leadTimeReal: 28, status: 'Em Trânsito' },
+    { blNumber: 'ONEY33445566', fornecedor: 'Toyota Tsusho', origem: 'Japão', portoOrigem: 'Yokohama', destino: 'EUA', portoDestino: 'Los Angeles', modal: 'Marítimo FCL', incoterm: 'FOB', volume: 3.8, peso: 19200, valorDeclarado: 380000, custoLogistico: 11200, leadTimePrevisto: 22, leadTimeReal: 21, status: 'Entregue' }
+  ];
+
+  exemplos.forEach(ex => {
+    shipments.push({
+      id: Utils.gerarId(),
+      ...ex,
+      dataRegistro: new Date(Date.now() - Math.random() * 60 * 24 * 60 * 60 * 1000).toISOString()
+    });
+  });
+  Storage.salvar();
+}
+
+// ============ INIT ============
+function init() {
+  document.getElementById('currentDate').innerHTML = 
+    new Date().toLocaleDateString('pt-BR', { weekday: 'short', day: '2-digit', month: 'short', year: 'numeric' }) +
+    '<br><span style="font-size: 10px;">UTC ' + new Date().getTimezoneOffset()/-60 + '</span>';
+  popularSelects();
+  Storage.carregar();
+  carregarDadosExemplo();
+  atualizarTudo();
+}
+
+init();
+</script>
+</body>
+</html>
