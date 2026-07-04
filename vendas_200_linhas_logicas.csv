@@ -1,0 +1,201 @@
+﻿id,NomeProduto,DescriçãoProduto,DataVenda,DataEntrega,Vendedor,Região,Valor,Cidade
+1,Notebook,Notebook - venda varejo,2025-05-17,2025-05-19,Ana Souza,Sul,3570.71,Porto Alegre
+2,Webcam,Webcam - venda varejo,2025-06-24,2025-06-25,Carlos Silva,Sul,484.62,Curitiba
+3,Teclado,Teclado - venda varejo,2025-12-26,2025-12-30,Carlos Silva,Sul,255.35,Curitiba
+4,Notebook,Notebook - venda varejo,2025-11-02,2025-11-09,Bruno Lima,Sudeste,6123.62,Campinas
+5,Notebook,Notebook - venda varejo,2025-02-22,2025-02-23,Bruno Lima,Sul,3761.84,Florianópolis
+6,Teclado,Teclado - venda varejo,2025-05-30,2025-06-06,Helena Pereira,Sudeste,145.65,São Paulo
+7,Impressora,Impressora - venda varejo,2025-06-06,2025-06-12,Helena Pereira,Sudeste,1110.08,São Paulo
+8,Monitor,Monitor - venda varejo,2025-09-27,2025-10-07,Fernanda Costa,Nordeste,2178.29,Fortaleza
+9,Notebook,Notebook - venda varejo,2025-09-20,2025-09-27,Helena Pereira,Nordeste,4092.95,Fortaleza
+10,SSD 1TB,SSD 1TB - venda varejo,2025-09-19,2025-09-20,Carlos Silva,Sul,550.81,Curitiba
+11,Mouse,Mouse - venda varejo,2025-05-15,2025-05-18,Fernanda Costa,Nordeste,231.87,Fortaleza
+12,Cadeira Gamer,Cadeira Gamer - venda varejo,2025-08-22,2025-08-29,Fernanda Costa,Sudeste,1697.57,Campinas
+13,Notebook,Notebook - venda varejo,2025-11-18,2025-11-24,Ana Souza,Sudeste,3256.25,Campinas
+14,Cadeira Gamer,Cadeira Gamer - venda varejo,2025-09-30,2025-10-09,Ana Souza,Sul,2495.59,Porto Alegre
+15,Impressora,Impressora - venda varejo,2025-04-30,2025-05-09,Helena Pereira,Nordeste,1789.33,Fortaleza
+16,Teclado,Teclado - venda varejo,2025-08-16,2025-08-23,Helena Pereira,Nordeste,159.96,Salvador
+17,Notebook,Notebook - venda varejo,2025-04-09,2025-04-10,Eduardo Alves,Sul,2540.61,Florianópolis
+18,Cadeira Gamer,Cadeira Gamer - venda varejo,2025-11-21,2025-11-28,Ana Souza,Sul,1932.94,Porto Alegre
+19,Mouse,Mouse - venda varejo,2025-07-01,2025-07-13,Bruno Lima,Nordeste,169.69,Salvador
+20,Mouse,Mouse - venda varejo,2025-10-02,2025-10-09,Bruno Lima,Sudeste,130.97,São Paulo
+21,SSD 1TB,SSD 1TB - venda varejo,2025-01-15,2025-01-21,Eduardo Alves,Sul,562.39,Porto Alegre
+22,Headset,Headset - venda varejo,2025-06-21,2025-06-28,Fernanda Costa,Nordeste,126.42,Salvador
+23,Notebook,Notebook - venda varejo,2025-08-03,2025-08-05,Carlos Silva,Sudeste,5056.51,Santos
+24,Cadeira Gamer,Cadeira Gamer - venda varejo,2025-02-10,2025-02-21,Ana Souza,Nordeste,1903.77,Natal
+25,SSD 1TB,SSD 1TB - venda varejo,2025-03-16,2025-03-27,Eduardo Alves,Sudeste,424.24,Belo Horizonte
+26,Webcam,Webcam - venda varejo,2025-06-22,2025-07-01,Bruno Lima,Nordeste,370.57,Salvador
+27,Teclado,Teclado - venda varejo,2025-08-10,2025-08-11,Carlos Silva,Sul,497.18,Porto Alegre
+28,Headset,Headset - venda varejo,2025-08-19,2025-08-31,Helena Pereira,Sul,634.76,Curitiba
+29,Impressora,Impressora - venda varejo,2025-03-23,2025-04-01,Fernanda Costa,Sudeste,1057.71,São Paulo
+30,SSD 1TB,SSD 1TB - venda varejo,2025-06-25,2025-07-04,Bruno Lima,Sudeste,481.62,Santos
+31,SSD 1TB,SSD 1TB - venda varejo,2025-10-19,2025-10-25,Bruno Lima,Sudeste,576.85,Rio de Janeiro
+32,Impressora,Impressora - venda varejo,2025-04-15,2025-04-21,Eduardo Alves,Sudeste,1708.76,Rio de Janeiro
+33,Webcam,Webcam - venda varejo,2025-02-11,2025-02-15,Daniela Rocha,Nordeste,149.26,Salvador
+34,Notebook,Notebook - venda varejo,2025-04-29,2025-05-01,Fernanda Costa,Nordeste,3276.65,Recife
+35,Mouse,Mouse - venda varejo,2025-03-10,2025-03-19,Carlos Silva,Nordeste,111.64,Salvador
+36,Headset,Headset - venda varejo,2025-01-15,2025-01-20,Helena Pereira,Sul,493.83,Porto Alegre
+37,Cadeira Gamer,Cadeira Gamer - venda varejo,2025-09-14,2025-09-17,Ana Souza,Sudeste,1412.46,Rio de Janeiro
+38,Roteador Wi‑Fi,Roteador Wi‑Fi - venda varejo,2025-06-25,2025-07-07,Bruno Lima,Sul,801.34,Florianópolis
+39,Notebook,Notebook - venda varejo,2025-07-05,2025-07-16,Gustavo Martins,Sul,3942.58,Florianópolis
+40,Cadeira Gamer,Cadeira Gamer - venda varejo,2025-06-25,2025-06-29,Carlos Silva,Sul,1345.61,Florianópolis
+41,Webcam,Webcam - venda varejo,2025-08-01,2025-08-08,Eduardo Alves,Sudeste,784.52,São Paulo
+42,Teclado,Teclado - venda varejo,2025-07-08,2025-07-10,Eduardo Alves,Sul,525.29,Porto Alegre
+43,Mouse,Mouse - venda varejo,2025-11-06,2025-11-12,Ana Souza,Nordeste,230.72,Salvador
+44,Webcam,Webcam - venda varejo,2025-06-02,2025-06-04,Helena Pereira,Sul,155.09,Porto Alegre
+45,Roteador Wi‑Fi,Roteador Wi‑Fi - venda varejo,2025-06-16,2025-06-20,Helena Pereira,Nordeste,960.91,Natal
+46,Impressora,Impressora - venda varejo,2025-10-20,2025-10-26,Daniela Rocha,Nordeste,1593.1,Recife
+47,Headset,Headset - venda varejo,2025-06-22,2025-06-23,Carlos Silva,Sudeste,500.8,Belo Horizonte
+48,Mouse,Mouse - venda varejo,2025-09-12,2025-09-24,Carlos Silva,Nordeste,44.18,Fortaleza
+49,Headset,Headset - venda varejo,2025-10-05,2025-10-08,Fernanda Costa,Sul,528.08,Florianópolis
+50,Cadeira Gamer,Cadeira Gamer - venda varejo,2025-11-03,2025-11-04,Helena Pereira,Sudeste,2304.76,Rio de Janeiro
+51,SSD 1TB,SSD 1TB - venda varejo,2025-05-28,2025-06-09,Ana Souza,Nordeste,654.81,Recife
+52,Cadeira Gamer,Cadeira Gamer - venda varejo,2025-12-19,2025-12-21,Eduardo Alves,Sudeste,2013.72,Rio de Janeiro
+53,Impressora,Impressora - venda varejo,2025-07-03,2025-07-10,Ana Souza,Sul,718.43,Porto Alegre
+54,Roteador Wi‑Fi,Roteador Wi‑Fi - venda varejo,2025-03-26,2025-03-30,Ana Souza,Nordeste,193.23,Fortaleza
+55,Impressora,Impressora - venda varejo,2025-09-29,2025-10-03,Eduardo Alves,Nordeste,1182.2,Natal
+56,Headset,Headset - venda varejo,2025-04-25,2025-04-30,Bruno Lima,Sul,792.54,Florianópolis
+57,Mouse,Mouse - venda varejo,2025-10-13,2025-10-18,Daniela Rocha,Nordeste,132.97,Salvador
+58,SSD 1TB,SSD 1TB - venda varejo,2025-11-22,2025-11-29,Gustavo Martins,Sudeste,673.4,Campinas
+59,Headset,Headset - venda varejo,2025-08-10,2025-08-21,Gustavo Martins,Nordeste,188.76,Recife
+60,SSD 1TB,SSD 1TB - venda varejo,2025-03-10,2025-03-14,Daniela Rocha,Sul,410.41,Florianópolis
+61,Monitor,Monitor - venda varejo,2025-04-17,2025-04-19,Gustavo Martins,Sudeste,2450.32,Rio de Janeiro
+62,Notebook,Notebook - venda varejo,2025-06-14,2025-06-23,Ana Souza,Nordeste,2543.82,Fortaleza
+63,Notebook,Notebook - venda varejo,2025-08-12,2025-08-24,Eduardo Alves,Sudeste,6198.69,Rio de Janeiro
+64,Teclado,Teclado - venda varejo,2025-12-10,2025-12-21,Fernanda Costa,Sudeste,238.18,Belo Horizonte
+65,Monitor,Monitor - venda varejo,2025-07-05,2025-07-08,Helena Pereira,Nordeste,1627.89,Natal
+66,Monitor,Monitor - venda varejo,2025-12-06,2025-12-13,Gustavo Martins,Nordeste,1445.72,Salvador
+67,SSD 1TB,SSD 1TB - venda varejo,2025-09-12,2025-09-13,Eduardo Alves,Sudeste,335.03,Campinas
+68,Teclado,Teclado - venda varejo,2025-02-24,2025-02-27,Bruno Lima,Nordeste,327.34,Natal
+69,Headset,Headset - venda varejo,2025-10-10,2025-10-20,Ana Souza,Sul,841.18,Curitiba
+70,Headset,Headset - venda varejo,2025-07-05,2025-07-09,Gustavo Martins,Sudeste,516.7,Belo Horizonte
+71,Notebook,Notebook - venda varejo,2025-10-31,2025-11-11,Fernanda Costa,Sudeste,2922.91,Campinas
+72,Mouse,Mouse - venda varejo,2025-07-16,2025-07-19,Gustavo Martins,Sudeste,203.91,Rio de Janeiro
+73,Teclado,Teclado - venda varejo,2025-01-03,2025-01-06,Bruno Lima,Sudeste,535.69,Santos
+74,Cadeira Gamer,Cadeira Gamer - venda varejo,2025-04-23,2025-05-01,Gustavo Martins,Sudeste,758.12,Santos
+75,Monitor,Monitor - venda varejo,2025-01-29,2025-02-01,Bruno Lima,Sudeste,1890.35,São Paulo
+76,Headset,Headset - venda varejo,2025-12-09,2025-12-10,Fernanda Costa,Sudeste,656.56,Santos
+77,Headset,Headset - venda varejo,2025-05-03,2025-05-07,Gustavo Martins,Sudeste,864.86,Rio de Janeiro
+78,Cadeira Gamer,Cadeira Gamer - venda varejo,2025-12-12,2025-12-13,Eduardo Alves,Sudeste,1908.85,Campinas
+79,Cadeira Gamer,Cadeira Gamer - venda varejo,2025-04-28,2025-04-29,Ana Souza,Sul,1904.48,Curitiba
+80,SSD 1TB,SSD 1TB - venda varejo,2025-05-28,2025-06-01,Carlos Silva,Sudeste,279.07,Rio de Janeiro
+81,SSD 1TB,SSD 1TB - venda varejo,2025-11-25,2025-12-04,Eduardo Alves,Nordeste,606.68,Recife
+82,Webcam,Webcam - venda varejo,2025-07-08,2025-07-14,Carlos Silva,Nordeste,784.03,Salvador
+83,Webcam,Webcam - venda varejo,2025-05-29,2025-06-04,Fernanda Costa,Nordeste,716.23,Recife
+84,Notebook,Notebook - venda varejo,2025-01-02,2025-01-13,Eduardo Alves,Nordeste,5701.89,Salvador
+85,Mouse,Mouse - venda varejo,2025-11-09,2025-11-15,Helena Pereira,Sudeste,119.49,Santos
+86,Mouse,Mouse - venda varejo,2025-10-01,2025-10-05,Gustavo Martins,Nordeste,194.02,Natal
+87,Mouse,Mouse - venda varejo,2025-07-03,2025-07-10,Helena Pereira,Nordeste,80.25,Natal
+88,Impressora,Impressora - venda varejo,2025-10-06,2025-10-09,Gustavo Martins,Nordeste,1349.53,Salvador
+89,Notebook,Notebook - venda varejo,2025-11-17,2025-11-28,Carlos Silva,Sudeste,3541.46,São Paulo
+90,Monitor,Monitor - venda varejo,2025-03-11,2025-03-23,Bruno Lima,Sudeste,1357.94,Campinas
+91,Impressora,Impressora - venda varejo,2025-07-04,2025-07-05,Eduardo Alves,Sudeste,657.63,Campinas
+92,Cadeira Gamer,Cadeira Gamer - venda varejo,2025-02-17,2025-02-27,Eduardo Alves,Sul,934.16,Porto Alegre
+93,SSD 1TB,SSD 1TB - venda varejo,2025-12-08,2025-12-17,Bruno Lima,Sudeste,606.59,Campinas
+94,Cadeira Gamer,Cadeira Gamer - venda varejo,2025-12-03,2025-12-08,Helena Pereira,Nordeste,1216.42,Fortaleza
+95,Monitor,Monitor - venda varejo,2025-11-14,2025-11-16,Helena Pereira,Sudeste,709.63,Campinas
+96,Webcam,Webcam - venda varejo,2025-12-12,2025-12-15,Carlos Silva,Sul,675.98,Curitiba
+97,Webcam,Webcam - venda varejo,2025-05-03,2025-05-04,Gustavo Martins,Sudeste,120.24,Rio de Janeiro
+98,Teclado,Teclado - venda varejo,2025-03-31,2025-04-09,Eduardo Alves,Sudeste,497.53,Campinas
+99,Webcam,Webcam - venda varejo,2025-06-06,2025-06-08,Ana Souza,Sul,234.34,Porto Alegre
+100,Mouse,Mouse - venda varejo,2025-05-17,2025-05-27,Ana Souza,Sul,206.16,Porto Alegre
+101,SSD 1TB,SSD 1TB - venda varejo,2025-06-09,2025-06-19,Fernanda Costa,Sudeste,571.44,Belo Horizonte
+102,Notebook,Notebook - venda varejo,2025-05-26,2025-05-30,Gustavo Martins,Sudeste,5162.33,Belo Horizonte
+103,Monitor,Monitor - venda varejo,2025-02-03,2025-02-06,Carlos Silva,Sul,1595.49,Porto Alegre
+104,Notebook,Notebook - venda varejo,2025-08-18,2025-08-28,Daniela Rocha,Sudeste,4699.52,Campinas
+105,Webcam,Webcam - venda varejo,2025-12-31,2026-01-09,Fernanda Costa,Sul,507.15,Porto Alegre
+106,Mouse,Mouse - venda varejo,2025-02-15,2025-02-23,Ana Souza,Sudeste,238.42,Rio de Janeiro
+107,SSD 1TB,SSD 1TB - venda varejo,2025-01-16,2025-01-20,Ana Souza,Nordeste,666.62,Natal
+108,Teclado,Teclado - venda varejo,2025-02-20,2025-03-04,Ana Souza,Nordeste,524.76,Salvador
+109,Webcam,Webcam - venda varejo,2025-11-12,2025-11-19,Fernanda Costa,Sul,662.08,Florianópolis
+110,Teclado,Teclado - venda varejo,2025-08-08,2025-08-19,Bruno Lima,Sul,414.32,Porto Alegre
+111,Mouse,Mouse - venda varejo,2025-12-03,2025-12-14,Carlos Silva,Sudeste,49.14,Santos
+112,Roteador Wi‑Fi,Roteador Wi‑Fi - venda varejo,2025-08-04,2025-08-16,Eduardo Alves,Nordeste,488.0,Salvador
+113,Impressora,Impressora - venda varejo,2025-10-01,2025-10-10,Bruno Lima,Sudeste,1034.27,Santos
+114,Notebook,Notebook - venda varejo,2025-12-30,2026-01-02,Bruno Lima,Nordeste,6061.12,Recife
+115,Headset,Headset - venda varejo,2025-11-17,2025-11-26,Helena Pereira,Sudeste,828.28,Rio de Janeiro
+116,Notebook,Notebook - venda varejo,2025-07-11,2025-07-22,Eduardo Alves,Sul,3986.65,Florianópolis
+117,SSD 1TB,SSD 1TB - venda varejo,2025-11-30,2025-12-06,Daniela Rocha,Nordeste,593.62,Recife
+118,Teclado,Teclado - venda varejo,2025-10-27,2025-10-29,Helena Pereira,Sudeste,100.63,São Paulo
+119,Cadeira Gamer,Cadeira Gamer - venda varejo,2025-04-01,2025-04-03,Bruno Lima,Nordeste,2057.85,Fortaleza
+120,Monitor,Monitor - venda varejo,2025-09-17,2025-09-28,Bruno Lima,Sudeste,1732.87,Santos
+121,Headset,Headset - venda varejo,2025-11-18,2025-11-27,Helena Pereira,Sudeste,846.51,Rio de Janeiro
+122,Cadeira Gamer,Cadeira Gamer - venda varejo,2025-11-20,2025-11-27,Eduardo Alves,Nordeste,1267.55,Recife
+123,Cadeira Gamer,Cadeira Gamer - venda varejo,2025-05-01,2025-05-03,Ana Souza,Sudeste,1916.97,Santos
+124,SSD 1TB,SSD 1TB - venda varejo,2025-07-08,2025-07-09,Carlos Silva,Sudeste,570.03,Santos
+125,Teclado,Teclado - venda varejo,2025-12-17,2025-12-28,Gustavo Martins,Sudeste,499.76,Santos
+126,Teclado,Teclado - venda varejo,2025-09-18,2025-09-29,Carlos Silva,Sudeste,481.12,Rio de Janeiro
+127,Headset,Headset - venda varejo,2025-08-29,2025-09-01,Eduardo Alves,Sudeste,500.11,São Paulo
+128,Cadeira Gamer,Cadeira Gamer - venda varejo,2025-11-23,2025-12-01,Daniela Rocha,Nordeste,2476.87,Salvador
+129,Mouse,Mouse - venda varejo,2025-07-22,2025-07-28,Ana Souza,Sul,129.64,Florianópolis
+130,Webcam,Webcam - venda varejo,2025-02-15,2025-02-21,Helena Pereira,Nordeste,708.06,Natal
+131,Headset,Headset - venda varejo,2025-06-30,2025-07-06,Fernanda Costa,Sudeste,111.57,São Paulo
+132,Monitor,Monitor - venda varejo,2025-12-22,2026-01-02,Helena Pereira,Nordeste,2447.13,Salvador
+133,Roteador Wi‑Fi,Roteador Wi‑Fi - venda varejo,2025-04-30,2025-05-01,Carlos Silva,Nordeste,889.09,Fortaleza
+134,Teclado,Teclado - venda varejo,2025-12-13,2025-12-21,Gustavo Martins,Sudeste,419.75,Rio de Janeiro
+135,Notebook,Notebook - venda varejo,2025-03-06,2025-03-11,Fernanda Costa,Nordeste,3892.76,Fortaleza
+136,SSD 1TB,SSD 1TB - venda varejo,2025-06-27,2025-07-01,Ana Souza,Sudeste,389.84,Campinas
+137,Mouse,Mouse - venda varejo,2025-01-06,2025-01-16,Helena Pereira,Nordeste,157.27,Salvador
+138,SSD 1TB,SSD 1TB - venda varejo,2025-09-13,2025-09-15,Daniela Rocha,Nordeste,439.2,Natal
+139,Teclado,Teclado - venda varejo,2025-12-24,2025-12-31,Helena Pereira,Sul,261.53,Curitiba
+140,Mouse,Mouse - venda varejo,2025-09-18,2025-09-25,Bruno Lima,Sul,123.14,Curitiba
+141,Monitor,Monitor - venda varejo,2025-03-03,2025-03-09,Carlos Silva,Nordeste,1162.89,Natal
+142,Monitor,Monitor - venda varejo,2025-08-05,2025-08-16,Helena Pereira,Sudeste,848.32,Campinas
+143,Webcam,Webcam - venda varejo,2025-01-21,2025-01-28,Ana Souza,Nordeste,765.68,Natal
+144,Mouse,Mouse - venda varejo,2025-07-21,2025-07-28,Fernanda Costa,Nordeste,236.6,Salvador
+145,Cadeira Gamer,Cadeira Gamer - venda varejo,2025-11-07,2025-11-10,Bruno Lima,Sul,1328.51,Curitiba
+146,Notebook,Notebook - venda varejo,2025-06-14,2025-06-15,Daniela Rocha,Nordeste,4277.57,Salvador
+147,Impressora,Impressora - venda varejo,2025-03-19,2025-03-25,Helena Pereira,Sudeste,910.9,Belo Horizonte
+148,Cadeira Gamer,Cadeira Gamer - venda varejo,2025-11-12,2025-11-20,Carlos Silva,Sudeste,1107.5,São Paulo
+149,Monitor,Monitor - venda varejo,2025-09-01,2025-09-10,Daniela Rocha,Nordeste,1294.32,Natal
+150,Impressora,Impressora - venda varejo,2025-04-11,2025-04-19,Helena Pereira,Sudeste,1683.79,Santos
+151,Cadeira Gamer,Cadeira Gamer - venda varejo,2025-08-26,2025-08-31,Gustavo Martins,Sul,1556.85,Florianópolis
+152,Impressora,Impressora - venda varejo,2025-08-27,2025-08-29,Fernanda Costa,Sul,603.12,Porto Alegre
+153,Webcam,Webcam - venda varejo,2025-09-29,2025-10-02,Daniela Rocha,Nordeste,505.04,Recife
+154,Notebook,Notebook - venda varejo,2025-09-18,2025-09-26,Eduardo Alves,Sul,3144.05,Porto Alegre
+155,Roteador Wi‑Fi,Roteador Wi‑Fi - venda varejo,2025-03-31,2025-04-09,Daniela Rocha,Sudeste,419.76,Belo Horizonte
+156,Webcam,Webcam - venda varejo,2025-10-26,2025-11-02,Bruno Lima,Sudeste,669.44,Campinas
+157,Cadeira Gamer,Cadeira Gamer - venda varejo,2025-03-11,2025-03-14,Fernanda Costa,Nordeste,1538.42,Fortaleza
+158,Roteador Wi‑Fi,Roteador Wi‑Fi - venda varejo,2025-08-01,2025-08-04,Carlos Silva,Sudeste,310.92,Belo Horizonte
+159,Headset,Headset - venda varejo,2025-11-10,2025-11-14,Eduardo Alves,Sudeste,314.58,Rio de Janeiro
+160,Monitor,Monitor - venda varejo,2025-06-08,2025-06-12,Helena Pereira,Sudeste,1758.55,São Paulo
+161,Notebook,Notebook - venda varejo,2025-11-15,2025-11-26,Carlos Silva,Sul,3223.63,Curitiba
+162,Cadeira Gamer,Cadeira Gamer - venda varejo,2025-01-22,2025-01-28,Daniela Rocha,Sudeste,771.12,Rio de Janeiro
+163,Mouse,Mouse - venda varejo,2025-08-11,2025-08-14,Bruno Lima,Sul,76.7,Florianópolis
+164,SSD 1TB,SSD 1TB - venda varejo,2025-12-03,2025-12-07,Bruno Lima,Nordeste,485.88,Recife
+165,Webcam,Webcam - venda varejo,2025-12-11,2025-12-16,Carlos Silva,Sudeste,725.84,Rio de Janeiro
+166,Headset,Headset - venda varejo,2025-07-08,2025-07-20,Gustavo Martins,Nordeste,711.87,Recife
+167,Notebook,Notebook - venda varejo,2025-08-10,2025-08-17,Carlos Silva,Sudeste,4961.94,Belo Horizonte
+168,Roteador Wi‑Fi,Roteador Wi‑Fi - venda varejo,2025-06-03,2025-06-15,Helena Pereira,Sudeste,326.58,Rio de Janeiro
+169,SSD 1TB,SSD 1TB - venda varejo,2025-10-28,2025-11-09,Daniela Rocha,Nordeste,315.82,Fortaleza
+170,Teclado,Teclado - venda varejo,2025-09-13,2025-09-25,Bruno Lima,Sudeste,355.31,Rio de Janeiro
+171,Mouse,Mouse - venda varejo,2025-12-25,2025-12-26,Helena Pereira,Sudeste,103.56,Santos
+172,Webcam,Webcam - venda varejo,2025-04-29,2025-05-09,Gustavo Martins,Nordeste,277.29,Fortaleza
+173,Mouse,Mouse - venda varejo,2025-10-15,2025-10-20,Eduardo Alves,Sudeste,206.02,Belo Horizonte
+174,Monitor,Monitor - venda varejo,2025-04-15,2025-04-19,Ana Souza,Nordeste,2437.66,Recife
+175,Mouse,Mouse - venda varejo,2025-09-07,2025-09-09,Carlos Silva,Sudeste,126.11,Belo Horizonte
+176,Headset,Headset - venda varejo,2025-08-12,2025-08-21,Eduardo Alves,Sudeste,358.56,Campinas
+177,Mouse,Mouse - venda varejo,2025-01-13,2025-01-16,Eduardo Alves,Nordeste,199.74,Fortaleza
+178,Cadeira Gamer,Cadeira Gamer - venda varejo,2025-08-28,2025-09-02,Bruno Lima,Nordeste,929.05,Natal
+179,Headset,Headset - venda varejo,2025-07-10,2025-07-12,Daniela Rocha,Sul,483.86,Curitiba
+180,Cadeira Gamer,Cadeira Gamer - venda varejo,2025-05-11,2025-05-16,Bruno Lima,Nordeste,2428.0,Natal
+181,Mouse,Mouse - venda varejo,2025-06-27,2025-07-03,Helena Pereira,Nordeste,41.93,Natal
+182,Headset,Headset - venda varejo,2025-05-04,2025-05-07,Fernanda Costa,Sudeste,409.92,Santos
+183,Monitor,Monitor - venda varejo,2025-12-12,2025-12-21,Daniela Rocha,Sudeste,1998.03,Santos
+184,Webcam,Webcam - venda varejo,2025-05-13,2025-05-23,Fernanda Costa,Sudeste,372.89,Santos
+185,Webcam,Webcam - venda varejo,2025-12-18,2025-12-29,Ana Souza,Sul,483.51,Porto Alegre
+186,Monitor,Monitor - venda varejo,2025-12-12,2025-12-22,Daniela Rocha,Sudeste,2470.76,Rio de Janeiro
+187,Teclado,Teclado - venda varejo,2025-08-16,2025-08-28,Fernanda Costa,Sul,580.68,Curitiba
+188,Notebook,Notebook - venda varejo,2025-08-21,2025-09-01,Ana Souza,Sul,5110.36,Curitiba
+189,Monitor,Monitor - venda varejo,2025-05-19,2025-05-22,Helena Pereira,Sudeste,741.14,Santos
+190,Teclado,Teclado - venda varejo,2025-03-23,2025-03-27,Carlos Silva,Nordeste,428.26,Fortaleza
+191,Teclado,Teclado - venda varejo,2025-10-08,2025-10-16,Ana Souza,Sul,415.05,Porto Alegre
+192,Webcam,Webcam - venda varejo,2025-12-22,2026-01-02,Fernanda Costa,Sudeste,503.03,Belo Horizonte
+193,Teclado,Teclado - venda varejo,2025-08-13,2025-08-24,Eduardo Alves,Nordeste,119.03,Natal
+194,Mouse,Mouse - venda varejo,2025-08-02,2025-08-07,Helena Pereira,Sudeste,230.79,Santos
+195,SSD 1TB,SSD 1TB - venda varejo,2025-01-21,2025-01-22,Daniela Rocha,Nordeste,584.45,Recife
+196,Teclado,Teclado - venda varejo,2025-04-28,2025-04-30,Helena Pereira,Sul,321.44,Porto Alegre
+197,Notebook,Notebook - venda varejo,2025-11-15,2025-11-21,Carlos Silva,Nordeste,6138.05,Recife
+198,Monitor,Monitor - venda varejo,2025-02-03,2025-02-05,Helena Pereira,Nordeste,1099.81,Natal
+199,SSD 1TB,SSD 1TB - venda varejo,2025-11-23,2025-11-27,Fernanda Costa,Sudeste,531.96,Belo Horizonte
+200,Webcam,Webcam - venda varejo,2025-04-12,2025-04-21,Daniela Rocha,Nordeste,667.95,Fortaleza

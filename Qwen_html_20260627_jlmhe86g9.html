@@ -1,0 +1,1046 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sistema Comercial - Vendas & Logística</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<style>
+  :root {
+    --bg-primary: #1e293b;
+    --bg-secondary: #0f172a;
+    --bg-card: #1e293b;
+    --bg-sidebar: #0f172a;
+    --text-primary: #f1f5f9;
+    --text-secondary: #94a3b8;
+    --accent-blue: #3b82f6;
+    --accent-green: #10b981;
+    --accent-yellow: #f59e0b;
+    --accent-red: #ef4444;
+    --accent-purple: #8b5cf6;
+    --border: #334155;
+    --shadow: 0 4px 6px -1px rgba(0,0,0,0.3);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Segoe UI', Tahoma, sans-serif;
+    background: var(--bg-secondary);
+    color: var(--text-primary);
+    min-height: 100vh;
+    display: flex;
+  }
+
+  /* SIDEBAR */
+  .sidebar {
+    width: 240px;
+    background: var(--bg-sidebar);
+    border-right: 1px solid var(--border);
+    padding: 20px 0;
+    position: fixed;
+    height: 100vh;
+    overflow-y: auto;
+  }
+
+  .sidebar-header {
+    padding: 0 20px 20px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 20px;
+  }
+
+  .sidebar-header h1 {
+    font-size: 18px;
+    color: var(--accent-blue);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .sidebar-header p {
+    font-size: 12px;
+    color: var(--text-secondary);
+    margin-top: 4px;
+  }
+
+  .nav-menu { list-style: none; }
+
+  .nav-item {
+    padding: 12px 20px;
+    cursor: pointer;
+    color: var(--text-secondary);
+    transition: all 0.2s;
+    border-left: 3px solid transparent;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .nav-item:hover {
+    background: rgba(59, 130, 246, 0.1);
+    color: var(--text-primary);
+  }
+
+  .nav-item.active {
+    background: rgba(59, 130, 246, 0.15);
+    color: var(--accent-blue);
+    border-left-color: var(--accent-blue);
+  }
+
+  /* MAIN */
+  .main {
+    margin-left: 240px;
+    flex: 1;
+    padding: 24px;
+    width: calc(100% - 240px);
+  }
+
+  .page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .page-header h2 { font-size: 24px; }
+  .page-header .date { color: var(--text-secondary); font-size: 14px; }
+
+  .section { display: none; }
+  .section.active { display: block; animation: fadeIn 0.3s; }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* KPI CARDS */
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+
+  .kpi-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: var(--shadow);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .kpi-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 4px; height: 100%;
+    background: var(--accent-blue);
+  }
+
+  .kpi-card.green::before { background: var(--accent-green); }
+  .kpi-card.yellow::before { background: var(--accent-yellow); }
+  .kpi-card.red::before { background: var(--accent-red); }
+  .kpi-card.purple::before { background: var(--accent-purple); }
+
+  .kpi-label {
+    font-size: 12px;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 8px;
+  }
+
+  .kpi-value {
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+
+  .kpi-sub {
+    font-size: 12px;
+    color: var(--text-secondary);
+  }
+
+  /* CHARTS */
+  .charts-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+
+  .chart-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: var(--shadow);
+  }
+
+  .chart-card h3 {
+    font-size: 14px;
+    margin-bottom: 16px;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .chart-container {
+    position: relative;
+    height: 280px;
+  }
+
+  /* FORM */
+  .form-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 24px;
+    box-shadow: var(--shadow);
+    max-width: 900px;
+  }
+
+  .form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+  }
+
+  .form-group { display: flex; flex-direction: column; }
+
+  .form-group label {
+    font-size: 12px;
+    color: var(--text-secondary);
+    margin-bottom: 6px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .form-group input,
+  .form-group select {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border);
+    color: var(--text-primary);
+    padding: 10px 12px;
+    border-radius: 6px;
+    font-size: 14px;
+    transition: border-color 0.2s;
+  }
+
+  .form-group input:focus,
+  .form-group select:focus {
+    outline: none;
+    border-color: var(--accent-blue);
+  }
+
+  .form-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+  }
+
+  .btn {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+    transition: all 0.2s;
+  }
+
+  .btn-primary {
+    background: var(--accent-blue);
+    color: white;
+  }
+
+  .btn-primary:hover { background: #2563eb; }
+
+  .btn-secondary {
+    background: transparent;
+    color: var(--text-secondary);
+    border: 1px solid var(--border);
+  }
+
+  .btn-secondary:hover {
+    background: var(--bg-secondary);
+    color: var(--text-primary);
+  }
+
+  .btn-danger {
+    background: var(--accent-red);
+    color: white;
+    padding: 6px 12px;
+    font-size: 12px;
+  }
+
+  /* TABLE */
+  .table-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: var(--shadow);
+  }
+
+  .table-filters {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+  }
+
+  .table-filters select,
+  .table-filters input {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border);
+    color: var(--text-primary);
+    padding: 8px 12px;
+    border-radius: 6px;
+    font-size: 13px;
+    min-width: 180px;
+  }
+
+  .table-wrapper {
+    overflow-x: auto;
+    max-height: 500px;
+    overflow-y: auto;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+
+  thead {
+    position: sticky;
+    top: 0;
+    background: var(--bg-secondary);
+    z-index: 1;
+  }
+
+  th {
+    text-align: left;
+    padding: 12px;
+    color: var(--text-secondary);
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 11px;
+    letter-spacing: 0.5px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  td {
+    padding: 12px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  tbody tr:hover { background: rgba(59, 130, 246, 0.05); }
+
+  /* STATUS BADGES */
+  .badge {
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-size: 11px;
+    font-weight: 600;
+    display: inline-block;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .badge-atrasado {
+    background: rgba(239, 68, 68, 0.2);
+    color: #fca5a5;
+    border: 1px solid var(--accent-red);
+    animation: pulse 2s infinite;
+  }
+
+  .badge-prazo {
+    background: rgba(59, 130, 246, 0.2);
+    color: #93c5fd;
+    border: 1px solid var(--accent-blue);
+  }
+
+  .badge-antecipado {
+    background: rgba(16, 185, 129, 0.2);
+    color: #6ee7b7;
+    border: 1px solid var(--accent-green);
+  }
+
+  @keyframes pulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.4); }
+    50% { box-shadow: 0 0 0 6px rgba(239, 68, 68, 0); }
+  }
+
+  /* ALERTA ATRASO */
+  .alert-overlay {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0,0,0,0.7);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    animation: fadeIn 0.2s;
+  }
+
+  .alert-overlay.active { display: flex; }
+
+  .alert-box {
+    background: var(--bg-card);
+    border: 2px solid var(--accent-red);
+    border-radius: 12px;
+    padding: 32px;
+    max-width: 480px;
+    text-align: center;
+    box-shadow: 0 20px 60px rgba(239, 68, 68, 0.3);
+  }
+
+  .alert-icon {
+    width: 64px;
+    height: 64px;
+    background: rgba(239, 68, 68, 0.2);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0 auto 16px;
+    font-size: 32px;
+  }
+
+  .alert-box h3 {
+    color: var(--accent-red);
+    margin-bottom: 8px;
+    font-size: 20px;
+  }
+
+  .alert-box p {
+    color: var(--text-secondary);
+    margin-bottom: 20px;
+    line-height: 1.6;
+  }
+
+  /* TOAST */
+  .toast {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: var(--bg-card);
+    border-left: 4px solid var(--accent-green);
+    padding: 14px 20px;
+    border-radius: 6px;
+    box-shadow: var(--shadow);
+    z-index: 999;
+    transform: translateX(400px);
+    transition: transform 0.3s;
+  }
+
+  .toast.show { transform: translateX(0); }
+  .toast.error { border-left-color: var(--accent-red); }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    .sidebar {
+      width: 100%;
+      height: auto;
+      position: relative;
+    }
+    .main {
+      margin-left: 0;
+      width: 100%;
+    }
+    body { flex-direction: column; }
+    .nav-menu { display: flex; overflow-x: auto; }
+    .nav-item { white-space: nowrap; border-left: none; border-bottom: 3px solid transparent; }
+    .nav-item.active { border-left: none; border-bottom-color: var(--accent-blue); }
+  }
+</style>
+</head>
+<body>
+
+<aside class="sidebar">
+  <div class="sidebar-header">
+    <h1>📊 SalesLog</h1>
+    <p>Sistema Comercial v1.0</p>
+  </div>
+  <ul class="nav-menu">
+    <li class="nav-item active" data-section="dashboard">📈 Dashboard</li>
+    <li class="nav-item" data-section="vendas">➕ Nova Venda</li>
+    <li class="nav-item" data-section="pedidos">📦 Pedidos</li>
+  </ul>
+</aside>
+
+<main class="main">
+  <div class="page-header">
+    <h2 id="pageTitle">Dashboard Principal</h2>
+    <div class="date" id="currentDate"></div>
+  </div>
+
+  <!-- DASHBOARD -->
+  <section id="dashboard" class="section active">
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label">Faturamento Total</div>
+        <div class="kpi-value" id="kpiFaturamento">R$ 0,00</div>
+        <div class="kpi-sub">Meta: R$ 242.653,49</div>
+      </div>
+      <div class="kpi-card green">
+        <div class="kpi-label">Total de Bônus</div>
+        <div class="kpi-value" id="kpiBonus">R$ 0,00</div>
+        <div class="kpi-sub">Taxa: 30% sobre vendas</div>
+      </div>
+      <div class="kpi-card purple">
+        <div class="kpi-label">Pedidos Registrados</div>
+        <div class="kpi-value" id="kpiPedidos">0</div>
+        <div class="kpi-sub">Total de vendas</div>
+      </div>
+      <div class="kpi-card yellow">
+        <div class="kpi-label">No Prazo</div>
+        <div class="kpi-value" id="kpiNoPrazo">0</div>
+        <div class="kpi-sub">Entregas em dia</div>
+      </div>
+      <div class="kpi-card red">
+        <div class="kpi-label">Atrasadas</div>
+        <div class="kpi-value" id="kpiAtrasadas">0</div>
+        <div class="kpi-sub">⚠️ Gargalo logístico</div>
+      </div>
+    </div>
+
+    <div class="charts-grid">
+      <div class="chart-card">
+        <h3>📍 Soma de Valor por Região</h3>
+        <div class="chart-container"><canvas id="chartRegiao"></canvas></div>
+      </div>
+      <div class="chart-card">
+        <h3>🏆 Bônus por Vendedor</h3>
+        <div class="chart-container"><canvas id="chartVendedor"></canvas></div>
+      </div>
+      <div class="chart-card">
+        <h3>📦 Vendas por Produto</h3>
+        <div class="chart-container"><canvas id="chartProduto"></canvas></div>
+      </div>
+      <div class="chart-card">
+        <h3>🚚 Status de Entrega</h3>
+        <div class="chart-container"><canvas id="chartStatus"></canvas></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NOVA VENDA -->
+  <section id="vendas" class="section">
+    <div class="form-card">
+      <h3 style="margin-bottom: 20px; font-size: 16px;">Registrar Nova Venda</h3>
+      <form id="formVenda">
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Vendedor *</label>
+            <select id="vendedor" required>
+              <option value="">Selecione...</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Produto *</label>
+            <select id="produto" required>
+              <option value="">Selecione...</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Valor da Venda (R$) *</label>
+            <input type="number" id="valor" step="0.01" min="0" required placeholder="0,00">
+          </div>
+          <div class="form-group">
+            <label>Bônus Calculado (30%)</label>
+            <input type="text" id="bonus" readonly style="background: rgba(16,185,129,0.1); color: #6ee7b7;">
+          </div>
+          <div class="form-group">
+            <label>Região *</label>
+            <select id="regiao" required>
+              <option value="">Selecione...</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Cidade *</label>
+            <select id="cidade" required>
+              <option value="">Selecione a região primeiro</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Status de Entrega *</label>
+            <select id="statusEntrega" required>
+              <option value="">Selecione...</option>
+              <option value="Antecipado">Antecipado</option>
+              <option value="No prazo">No prazo</option>
+              <option value="Atrasado">Atrasado</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Tempo de Entrega (dias) *</label>
+            <input type="number" id="tempoEntrega" min="1" required placeholder="Ex: 5">
+          </div>
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary">💾 Registrar Venda</button>
+          <button type="reset" class="btn btn-secondary">Limpar</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- PEDIDOS -->
+  <section id="pedidos" class="section">
+    <div class="table-card">
+      <h3 style="margin-bottom: 16px; font-size: 16px;">📋 Gestão de Pedidos</h3>
+      <div class="table-filters">
+        <select id="filtroVendedor">
+          <option value="">Todos os Vendedores</option>
+        </select>
+        <select id="filtroStatus">
+          <option value="">Todos os Status</option>
+          <option value="Antecipado">Antecipado</option>
+          <option value="No prazo">No prazo</option>
+          <option value="Atrasado">Atrasado</option>
+        </select>
+        <select id="filtroRegiao">
+          <option value="">Todas as Regiões</option>
+        </select>
+        <input type="text" id="filtroBusca" placeholder="🔍 Buscar por produto...">
+      </div>
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Data</th>
+              <th>Vendedor</th>
+              <th>Produto</th>
+              <th>Região</th>
+              <th>Cidade</th>
+              <th>Valor</th>
+              <th>Bônus</th>
+              <th>Status</th>
+              <th>Prazo (dias)</th>
+              <th>Ações</th>
+            </tr>
+          </thead>
+          <tbody id="tabelaPedidos"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ALERTA ATRASO -->
+<div class="alert-overlay" id="alertOverlay">
+  <div class="alert-box">
+    <div class="alert-icon">⚠️</div>
+    <h3>Entrega Atrasada Registrada!</h3>
+    <p id="alertMessage">Esta venda foi marcada como <strong>ATRASADA</strong>, refletindo um gargalo logístico. Monitore o tempo de entrega e avalie ajustes na rota.</p>
+    <button class="btn btn-primary" onclick="fecharAlerta()">Entendi</button>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+'use strict';
+
+// ============ DADOS BASE ============
+const CONFIG = {
+  vendedores: [
+    'Eduardo Alves', 'Carlos Silva', 'Bruno Lima', 'Ana Souza',
+    'Helena Pereira', 'Daniela Rocha', 'Fernanda Costa', 'Gustavo Martins'
+  ],
+  produtos: ['Cadeira Gamer', 'Headset', 'Impressora', 'Monitor', 'Mouse'],
+  regioes: {
+    'Sudeste': { perc: 41.29, cidades: ['São Paulo', 'Rio de Janeiro', 'Belo Horizonte', 'Santos', 'Campinas'] },
+    'Nordeste': { perc: 35.30, cidades: ['Recife', 'Fortaleza', 'Salvador', 'Natal'] },
+    'Sul': { perc: 23.41, cidades: ['Florianópolis', 'Porto Alegre', 'Curitiba'] }
+  },
+  taxaBonus: 0.30, // Ana Souza: 3469.86 / 11566.21 ≈ 30%
+  metaFaturamento: 242653.49
+};
+
+const STORAGE_KEY = 'saleslog_vendas';
+
+// ============ ESTADO ============
+let vendas = [];
+let charts = {};
+
+// ============ PERSISTÊNCIA ============
+const Storage = {
+  salvar() {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(vendas));
+  },
+  carregar() {
+    const data = localStorage.getItem(STORAGE_KEY);
+    vendas = data ? JSON.parse(data) : [];
+  }
+};
+
+// ============ UTILITÁRIOS ============
+const Utils = {
+  formatMoney(value) {
+    return new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(value);
+  },
+  formatDate(iso) {
+    return new Date(iso).toLocaleDateString('pt-BR');
+  },
+  calcularBonus(valor) {
+    return valor * CONFIG.taxaBonus;
+  },
+  gerarId() {
+    return Date.now().toString(36) + Math.random().toString(36).substr(2, 5);
+  }
+};
+
+// ============ NAVEGAÇÃO ============
+document.querySelectorAll('.nav-item').forEach(item => {
+  item.addEventListener('click', () => {
+    document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    item.classList.add('active');
+    const section = item.dataset.section;
+    document.getElementById(section).classList.add('active');
+    const titles = { dashboard: 'Dashboard Principal', vendas: 'Nova Venda', pedidos: 'Gestão de Pedidos' };
+    document.getElementById('pageTitle').textContent = titles[section];
+  });
+});
+
+// ============ INICIALIZAÇÃO DE FORMULÁRIOS ============
+function popularSelects() {
+  const selVendedor = document.getElementById('vendedor');
+  const selProduto = document.getElementById('produto');
+  const selRegiao = document.getElementById('regiao');
+  const filtroVendedor = document.getElementById('filtroVendedor');
+  const filtroRegiao = document.getElementById('filtroRegiao');
+
+  CONFIG.vendedores.forEach(v => {
+    selVendedor.innerHTML += `<option value="${v}">${v}</option>`;
+    filtroVendedor.innerHTML += `<option value="${v}">${v}</option>`;
+  });
+
+  CONFIG.produtos.forEach(p => {
+    selProduto.innerHTML += `<option value="${p}">${p}</option>`;
+  });
+
+  Object.keys(CONFIG.regioes).forEach(r => {
+    selRegiao.innerHTML += `<option value="${r}">${r} (${CONFIG.regioes[r].perc}%)</option>`;
+    filtroRegiao.innerHTML += `<option value="${r}">${r}</option>`;
+  });
+}
+
+// Cidade dinâmica baseada na região
+document.getElementById('regiao').addEventListener('change', (e) => {
+  const selCidade = document.getElementById('cidade');
+  selCidade.innerHTML = '<option value="">Selecione...</option>';
+  const regiao = e.target.value;
+  if (regiao && CONFIG.regioes[regiao]) {
+    CONFIG.regioes[regiao].cidades.forEach(c => {
+      selCidade.innerHTML += `<option value="${c}">${c}</option>`;
+    });
+  }
+});
+
+// Cálculo automático de bônus
+document.getElementById('valor').addEventListener('input', (e) => {
+  const valor = parseFloat(e.target.value) || 0;
+  const bonus = Utils.calcularBonus(valor);
+  document.getElementById('bonus').value = Utils.formatMoney(bonus);
+});
+
+// ============ SUBMIT FORMULÁRIO ============
+document.getElementById('formVenda').addEventListener('submit', (e) => {
+  e.preventDefault();
+
+  const venda = {
+    id: Utils.gerarId(),
+    vendedor: document.getElementById('vendedor').value,
+    produto: document.getElementById('produto').value,
+    valor: parseFloat(document.getElementById('valor').value),
+    bonus: Utils.calcularBonus(parseFloat(document.getElementById('valor').value)),
+    regiao: document.getElementById('regiao').value,
+    cidade: document.getElementById('cidade').value,
+    statusEntrega: document.getElementById('statusEntrega').value,
+    tempoEntrega: parseInt(document.getElementById('tempoEntrega').value),
+    dataVenda: new Date().toISOString()
+  };
+
+  vendas.push(venda);
+  Storage.salvar();
+  atualizarTudo();
+  e.target.reset();
+  document.getElementById('bonus').value = '';
+  document.getElementById('cidade').innerHTML = '<option value="">Selecione a região primeiro</option>';
+
+  showToast('✅ Venda registrada com sucesso!');
+
+  // ALERTA DE ATRASO - Regra de negócio específica
+  if (venda.statusEntrega === 'Atrasado') {
+    document.getElementById('alertMessage').innerHTML = 
+      `A venda de <strong>${venda.produto}</strong> realizada por <strong>${venda.vendedor}</strong> em <strong>${venda.cidade}/${venda.regiao}</strong> foi marcada como <strong style="color: #ef4444;">ATRASADA</strong> com ${venda.tempoEntrega} dias de prazo.<br><br>⚠️ <em>Gargalo logístico identificado. Monitore esta rota.</em>`;
+    document.getElementById('alertOverlay').classList.add('active');
+  }
+});
+
+function fecharAlerta() {
+  document.getElementById('alertOverlay').classList.remove('active');
+}
+
+// ============ TOAST ============
+function showToast(msg, error = false) {
+  const toast = document.getElementById('toast');
+  toast.textContent = msg;
+  toast.classList.toggle('error', error);
+  toast.classList.add('show');
+  setTimeout(() => toast.classList.remove('show'), 3000);
+}
+
+// ============ FILTROS DA TABELA ============
+['filtroVendedor', 'filtroStatus', 'filtroRegiao', 'filtroBusca'].forEach(id => {
+  document.getElementById(id).addEventListener('input', renderizarTabela);
+});
+
+// ============ RENDERIZAÇÃO ============
+function renderizarTabela() {
+  const tbody = document.getElementById('tabelaPedidos');
+  const fV = document.getElementById('filtroVendedor').value;
+  const fS = document.getElementById('filtroStatus').value;
+  const fR = document.getElementById('filtroRegiao').value;
+  const fB = document.getElementById('filtroBusca').value.toLowerCase();
+
+  const filtradas = vendas.filter(v => 
+    (!fV || v.vendedor === fV) &&
+    (!fS || v.statusEntrega === fS) &&
+    (!fR || v.regiao === fR) &&
+    (!fB || v.produto.toLowerCase().includes(fB))
+  ).sort((a, b) => new Date(b.dataVenda) - new Date(a.dataVenda));
+
+  if (filtradas.length === 0) {
+    tbody.innerHTML = `<tr><td colspan="10" style="text-align:center; padding:40px; color: var(--text-secondary);">Nenhum pedido encontrado</td></tr>`;
+    return;
+  }
+
+  tbody.innerHTML = filtradas.map(v => {
+    const badgeClass = v.statusEntrega === 'Atrasado' ? 'badge-atrasado' :
+                       v.statusEntrega === 'Antecipado' ? 'badge-antecipado' : 'badge-prazo';
+    return `
+      <tr>
+        <td>${Utils.formatDate(v.dataVenda)}</td>
+        <td>${v.vendedor}</td>
+        <td><strong>${v.produto}</strong></td>
+        <td>${v.regiao}</td>
+        <td>${v.cidade}</td>
+        <td style="color: var(--accent-green); font-weight: 600;">${Utils.formatMoney(v.valor)}</td>
+        <td style="color: var(--accent-yellow);">${Utils.formatMoney(v.bonus)}</td>
+        <td><span class="badge ${badgeClass}">${v.statusEntrega}</span></td>
+        <td>${v.tempoEntrega} dias</td>
+        <td><button class="btn btn-danger" onclick="excluirVenda('${v.id}')">Excluir</button></td>
+      </tr>
+    `;
+  }).join('');
+}
+
+function excluirVenda(id) {
+  if (!confirm('Deseja realmente excluir esta venda?')) return;
+  vendas = vendas.filter(v => v.id !== id);
+  Storage.salvar();
+  atualizarTudo();
+  showToast('🗑️ Venda excluída');
+}
+
+// ============ KPIs ============
+function renderizarKPIs() {
+  const totalFaturamento = vendas.reduce((s, v) => s + v.valor, 0);
+  const totalBonus = vendas.reduce((s, v) => s + v.bonus, 0);
+  const noPrazo = vendas.filter(v => v.statusEntrega === 'No prazo').length;
+  const atrasadas = vendas.filter(v => v.statusEntrega === 'Atrasado').length;
+
+  document.getElementById('kpiFaturamento').textContent = Utils.formatMoney(totalFaturamento);
+  document.getElementById('kpiBonus').textContent = Utils.formatMoney(totalBonus);
+  document.getElementById('kpiPedidos').textContent = vendas.length;
+  document.getElementById('kpiNoPrazo').textContent = noPrazo;
+  document.getElementById('kpiAtrasadas').textContent = atrasadas;
+}
+
+// ============ GRÁFICOS ============
+const chartDefaults = {
+  responsive: true,
+  maintainAspectRatio: false,
+  plugins: {
+    legend: { labels: { color: '#94a3b8' } }
+  }
+};
+
+function renderizarGraficos() {
+  // Valor por Região
+  const valorRegiao = {};
+  Object.keys(CONFIG.regioes).forEach(r => valorRegiao[r] = 0);
+  vendas.forEach(v => valorRegiao[v.regiao] = (valorRegiao[v.regiao] || 0) + v.valor);
+
+  if (charts.regiao) charts.regiao.destroy();
+  charts.regiao = new Chart(document.getElementById('chartRegiao'), {
+    type: 'doughnut',
+    data: {
+      labels: Object.keys(valorRegiao),
+      datasets: [{
+        data: Object.values(valorRegiao),
+        backgroundColor: ['#3b82f6', '#10b981', '#f59e0b'],
+        borderWidth: 0
+      }]
+    },
+    options: {
+      ...chartDefaults,
+      plugins: {
+        ...chartDefaults.plugins,
+        tooltip: {
+          callbacks: {
+            label: (ctx) => `${ctx.label}: ${Utils.formatMoney(ctx.parsed)}`
+          }
+        }
+      }
+    }
+  });
+
+  // Bônus por Vendedor
+  const bonusVendedor = {};
+  CONFIG.vendedores.forEach(v => bonusVendedor[v] = 0);
+  vendas.forEach(v => bonusVendedor[v.vendedor] = (bonusVendedor[v.vendedor] || 0) + v.bonus);
+
+  if (charts.vendedor) charts.vendedor.destroy();
+  charts.vendedor = new Chart(document.getElementById('chartVendedor'), {
+    type: 'bar',
+    data: {
+      labels: Object.keys(bonusVendedor).map(n => n.split(' ')[0]),
+      datasets: [{
+        label: 'Bônus (R$)',
+        data: Object.values(bonusVendedor),
+        backgroundColor: '#8b5cf6',
+        borderRadius: 6
+      }]
+    },
+    options: {
+      ...chartDefaults,
+      scales: {
+        y: { ticks: { color: '#94a3b8' }, grid: { color: '#334155' } },
+        x: { ticks: { color: '#94a3b8' }, grid: { display: false } }
+      },
+      plugins: {
+        ...chartDefaults.plugins,
+        legend: { display: false },
+        tooltip: {
+          callbacks: {
+            label: (ctx) => Utils.formatMoney(ctx.parsed.y)
+          }
+        }
+      }
+    }
+  });
+
+  // Vendas por Produto
+  const valorProduto = {};
+  CONFIG.produtos.forEach(p => valorProduto[p] = 0);
+  vendas.forEach(v => valorProduto[v.produto] = (valorProduto[v.produto] || 0) + v.valor);
+
+  if (charts.produto) charts.produto.destroy();
+  charts.produto = new Chart(document.getElementById('chartProduto'), {
+    type: 'bar',
+    data: {
+      labels: Object.keys(valorProduto),
+      datasets: [{
+        label: 'Valor (R$)',
+        data: Object.values(valorProduto),
+        backgroundColor: ['#3b82f6', '#10b981', '#f59e0b', '#8b5cf6', '#ef4444'],
+        borderRadius: 6
+      }]
+    },
+    options: {
+      ...chartDefaults,
+      indexAxis: 'y',
+      scales: {
+        y: { ticks: { color: '#94a3b8' }, grid: { display: false } },
+        x: { ticks: { color: '#94a3b8' }, grid: { color: '#334155' } }
+      },
+      plugins: {
+        ...chartDefaults.plugins,
+        legend: { display: false },
+        tooltip: {
+          callbacks: { label: (ctx) => Utils.formatMoney(ctx.parsed.x) }
+        }
+      }
+    }
+  });
+
+  // Status de Entrega
+  const statusCount = { 'Antecipado': 0, 'No prazo': 0, 'Atrasado': 0 };
+  vendas.forEach(v => statusCount[v.statusEntrega]++);
+
+  if (charts.status) charts.status.destroy();
+  charts.status = new Chart(document.getElementById('chartStatus'), {
+    type: 'pie',
+    data: {
+      labels: Object.keys(statusCount),
+      datasets: [{
+        data: Object.values(statusCount),
+        backgroundColor: ['#10b981', '#3b82f6', '#ef4444'],
+        borderWidth: 0
+      }]
+    },
+    options: chartDefaults
+  });
+}
+
+// ============ ATUALIZAÇÃO GERAL ============
+function atualizarTudo() {
+  renderizarKPIs();
+  renderizarGraficos();
+  renderizarTabela();
+}
+
+// ============ DADOS DE EXEMPLO (primeira execução) ============
+function carregarDadosExemplo() {
+  if (vendas.length > 0) return;
+  const exemplos = [
+    { vendedor: 'Ana Souza', produto: 'Cadeira Gamer', valor: 11566.21, regiao: 'Sudeste', cidade: 'São Paulo', statusEntrega: 'No prazo', tempoEntrega: 5 },
+    { vendedor: 'Eduardo Alves', produto: 'Monitor', valor: 9232.47, regiao: 'Nordeste', cidade: 'Recife', statusEntrega: 'Atrasado', tempoEntrega: 12 },
+    { vendedor: 'Helena Pereira', produto: 'Impressora', valor: 5494.10, regiao: 'Sul', cidade: 'Curitiba', statusEntrega: 'Antecipado', tempoEntrega: 3 },
+    { vendedor: 'Bruno Lima', produto: 'Monitor', valor: 4981.16, regiao: 'Sudeste', cidade: 'Rio de Janeiro', statusEntrega: 'No prazo', tempoEntrega: 6 },
+    { vendedor: 'Daniela Rocha', produto: 'Monitor', valor: 5763.11, regiao: 'Nordeste', cidade: 'Fortaleza', statusEntrega: 'Atrasado', tempoEntrega: 15 },
+    { vendedor: 'Gustavo Martins', produto: 'Headset', valor: 2282.19, regiao: 'Sul', cidade: 'Porto Alegre', statusEntrega: 'No prazo', tempoEntrega: 4 },
+    { vendedor: 'Fernanda Costa', produto: 'Headset', valor: 1832.55, regiao: 'Sudeste', cidade: 'Campinas', statusEntrega: 'Antecipado', tempoEntrega: 2 },
+    { vendedor: 'Carlos Silva', produto: 'Cadeira Gamer', valor: 2453.11, regiao: 'Nordeste', cidade: 'Salvador', statusEntrega: 'No prazo', tempoEntrega: 7 }
+  ];
+  exemplos.forEach(ex => {
+    vendas.push({
+      id: Utils.gerarId(),
+      ...ex,
+      bonus: Utils.calcularBonus(ex.valor),
+      dataVenda: new Date(Date.now() - Math.random() * 30 * 24 * 60 * 60 * 1000).toISOString()
+    });
+  });
+  Storage.salvar();
+}
+
+// ============ INIT ============
+function init() {
+  document.getElementById('currentDate').textContent = new Date().toLocaleDateString('pt-BR', {
+    weekday: 'long', year: 'numeric', month: 'long', day: 'numeric'
+  });
+  popularSelects();
+  Storage.carregar();
+  carregarDadosExemplo();
+  atualizarTudo();
+}
+
+init();
+</script>
+</body>
+</html>
